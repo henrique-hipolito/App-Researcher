@@ -75,3 +75,24 @@ export function parseLookupResult(r) {
     description: r.description ?? null,
   };
 }
+
+export function reviewsUrl(appId, country, page) {
+  return `https://itunes.apple.com/${country}/rss/customerreviews/page=${page}/id=${appId}/sortby=mostrecent/json`;
+}
+
+// O feed traz, às vezes, uma primeira entrada com os dados do app (sem nota). Ela é ignorada.
+export function parseReviews(json) {
+  return [].concat(json.feed?.entry ?? [])
+    .filter((e) => e['im:rating'])
+    .map((e) => ({
+      reviewId: e.id.label,
+      rating: Number(e['im:rating'].label),
+      title: e.title?.label ?? null,
+      content: e.content?.label ?? null,
+      version: e['im:version']?.label ?? null,
+      updated: e.updated?.label ?? null,
+      voteSum: Number(e['im:voteSum']?.label ?? 0),
+      voteCount: Number(e['im:voteCount']?.label ?? 0),
+      author: e.author?.name?.label ?? null,
+    }));
+}

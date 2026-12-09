@@ -59,6 +59,31 @@ export function openDb(path = DB_PATH) {
       PRIMARY KEY (app_id, country)
     );
 
+    -- Avaliações escritas (feed RSS, até 500 mais recentes por app e país).
+    CREATE TABLE IF NOT EXISTS reviews (
+      review_id   TEXT NOT NULL,
+      app_id      TEXT NOT NULL,
+      country     TEXT NOT NULL,
+      fetched_at  TEXT NOT NULL,
+      rating      INTEGER NOT NULL,
+      title       TEXT,
+      content     TEXT,
+      version     TEXT,
+      updated     TEXT,
+      vote_sum    INTEGER,
+      vote_count  INTEGER,
+      author      TEXT,
+      PRIMARY KEY (review_id, country)
+    );
+    CREATE INDEX IF NOT EXISTS reviews_app ON reviews(app_id, country);
+
+    CREATE TABLE IF NOT EXISTS theme_apps (
+      theme  TEXT NOT NULL,
+      app_id TEXT NOT NULL,
+      label  TEXT,
+      PRIMARY KEY (theme, app_id)
+    );
+
     -- Compras dentro do app, lidas da página pública (a API de lookup não informa).
     CREATE TABLE IF NOT EXISTS app_iap (
       app_id     TEXT NOT NULL,
@@ -73,4 +98,21 @@ export function openDb(path = DB_PATH) {
 
 export function latestRunId(db, kind) {
   return db.prepare('SELECT max(id) AS id FROM runs WHERE kind = ? AND finished_at IS NOT NULL').get(kind)?.id ?? null;
+}
+
+export function saveDetails(db, appId, country, d) {
+  db.prepare(`
+    INSERT INTO app_details (app_id, country, fetched_at, exists_in_store, name, artist, primary_genre, genres, price, formatted_price,
+      rating_count, avg_rating, languages, has_portuguese, release_date, version_date, url, description)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT (app_id, country) DO UPDATE SET
+      fetched_at = excluded.fetched_at, exists_in_store = excluded.exists_in_store, name = excluded.name, artist = excluded.artist,
+      primary_genre = excluded.primary_genre, genres = excluded.genres, price = excluded.price, formatted_price = excluded.formatted_price,
+      rating_count = excluded.rating_count, avg_rating = excluded.avg_rating, languages = excluded.languages,
+      has_portuguese = excluded.has_portuguese, release_date = excluded.release_date, version_date = excluded.version_date,
+      url = excluded.url, description = excluded.description`).run(
+    appId, country, new Date().toISOString(), d ? 1 : 0, d?.name ?? null, d?.artist ?? null, d?.primaryGenre ?? null,
+    d?.genres ?? null, d?.price ?? null, d?.formattedPrice ?? null, d?.ratingCount ?? null, d?.avgRating ?? null,
+    d?.languages ?? null, d ? (d.hasPortuguese ? 1 : 0) : null, d?.releaseDate ?? null, d?.versionDate ?? null,
+    d?.url ?? null, d?.description ?? null);
 }

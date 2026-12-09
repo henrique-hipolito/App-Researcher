@@ -12,6 +12,8 @@
     "report:rankings": "node --disable-warning=ExperimentalWarning src/report-rankings.js",
     "details": "node --disable-warning=ExperimentalWarning src/collect-details.js",
     "iap": "node --disable-warning=ExperimentalWarning src/collect-iap.js",
-    "report:gaps": "node --disable-warning=ExperimentalWarning src/report-gaps.js"
+    "report:gaps": "node --disable-warning=ExperimentalWarning src/report-gaps.js",
+    "reviews": "node --disable-warning=ExperimentalWarning src/collect-reviews.js",
+    "report:reviews": "node --disable-warning=ExperimentalWarning src/report-reviews.js"
   }
 }
