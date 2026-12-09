@@ -4,9 +4,14 @@
   "private": true,
   "description": "Varredura da App Store (EUA x Brasil) para encontrar ideias de app",
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "rankings": "node --disable-warning=ExperimentalWarning src/collect-rankings.js",
-    "report:rankings": "node --disable-warning=ExperimentalWarning src/report-rankings.js"
+    "report:rankings": "node --disable-warning=ExperimentalWarning src/report-rankings.js",
+    "details": "node --disable-warning=ExperimentalWarning src/collect-details.js",
+    "iap": "node --disable-warning=ExperimentalWarning src/collect-iap.js",
+    "report:gaps": "node --disable-warning=ExperimentalWarning src/report-gaps.js"
   }
 }

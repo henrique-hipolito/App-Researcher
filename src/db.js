@@ -35,6 +35,38 @@ export function openDb(path = DB_PATH) {
       PRIMARY KEY (run_id, country, genre_id, list, position)
     );
     CREATE INDEX IF NOT EXISTS rankings_app ON rankings(app_id);
+
+    -- Detalhes do app em cada loja (lookup). exists_in_store = 0 quando a loja do país não devolve o app.
+    CREATE TABLE IF NOT EXISTS app_details (
+      app_id            TEXT NOT NULL,
+      country           TEXT NOT NULL,
+      fetched_at        TEXT NOT NULL,
+      exists_in_store   INTEGER NOT NULL,
+      name              TEXT,
+      artist            TEXT,
+      primary_genre     TEXT,
+      genres            TEXT,
+      price             REAL,
+      formatted_price   TEXT,
+      rating_count      INTEGER,
+      avg_rating        REAL,
+      languages         TEXT,
+      has_portuguese    INTEGER,
+      release_date      TEXT,
+      version_date      TEXT,
+      url               TEXT,
+      description       TEXT,
+      PRIMARY KEY (app_id, country)
+    );
+
+    -- Compras dentro do app, lidas da página pública (a API de lookup não informa).
+    CREATE TABLE IF NOT EXISTS app_iap (
+      app_id     TEXT NOT NULL,
+      country    TEXT NOT NULL,
+      fetched_at TEXT NOT NULL,
+      has_iap    INTEGER,
+      PRIMARY KEY (app_id, country)
+    );
   `);
   return db;
 }
