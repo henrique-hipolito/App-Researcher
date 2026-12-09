@@ -19,6 +19,6 @@ export const LISTS = {
 export const LIMIT = 100;
 
 // Intervalo entre requisições (ms). A Apple não publica limites; ficamos conservadores.
-export const REQUEST_DELAY_MS = 1500;
+export const REQUEST_DELAY_MS = Number(process.env.REQUEST_DELAY_MS ?? 1500);
 
 export const DB_PATH = new URL('../data/app-researcher.db', import.meta.url).pathname;
