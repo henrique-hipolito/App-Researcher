@@ -15,7 +15,7 @@ Ainda não tenho uma ideia escolhida. O objetivo deste trabalho é gerar e avali
 1. **Sem ponto de partida definido.** Não existe ideia favorita. Os candidatos precisam sair da pesquisa. Se um tema conhecido aparecer, que seja porque os dados levaram até ele.
 2. **Fato separado de hipótese.** Toda afirmação sobre o momento atual (lei em vigor, lançamento, existência de um app, tamanho de público) precisa de uma fonte verificada durante a pesquisa. O que não foi verificado fica marcado como hipótese. Nada de inventar.
 3. **Concorrência sozinha não elimina uma ideia.** Existir um app parecido não descarta o candidato. O que importa é se a solução atende bem o público brasileiro: idioma, Pix, WhatsApp, preço, nota e reclamações.
-4. **Entregar, não só planejar.** Comece executando a Frente 1. Pergunte apenas o que impede o trabalho de avançar.
+4. **Entregar, não só planejar.** Siga a ordem de execução abaixo. Pergunte apenas o que impede o trabalho de avançar.
 5. **Dizer quando não sabe.** Se faltar dado para avaliar um critério, diga isso em vez de chutar a nota.
 
 ## Critérios de avaliação
@@ -65,7 +65,9 @@ Comparar os rankings da App Store dos EUA e do Brasil por categoria, com priorid
 
 ## Frente 3: reclamações recorrentes
 
-Coletar avaliações de 1 a 3 estrelas de apps populares no Brasil, em categorias de consumo: finanças pessoais, saúde, fitness, educação, produtividade e estilo de vida. Agrupar as reclamações por tema. O que interessa é a necessidade não atendida que se repete em vários apps, não o bug pontual.
+Coletar avaliações de apps populares no Brasil e fora dele, em categorias de consumo: finanças pessoais, saúde, fitness, educação, produtividade e estilo de vida. Agrupar as reclamações (1 a 3 estrelas) por tema. O que interessa é a necessidade não atendida que se repete em vários apps, não o bug pontual.
+
+Os apps analisados são escolhidos por tema, a partir dos resultados da Frente 2 (ver "Ajustes de 09/12/2026").
 
 ## Ferramenta de coleta (Frentes 2 e 3)
 
@@ -74,12 +76,13 @@ Coletar avaliações de 1 a 3 estrelas de apps populares no Brasil, em categoria
 **Stack:** Node.js, rodando localmente por comando.
 
 - **Rankings:** feed RSS público da Apple (grátis, pagos e maior faturamento), por país e por categoria.
-- **Detalhes do app:** iTunes Search/Lookup API (preço, nota, número de avaliações, compras dentro do app).
+- **Detalhes do app:** iTunes Lookup API (preço, nota, número de avaliações, idiomas). As compras dentro do app vêm da página pública do app.
+- **Busca por termo:** iTunes Search API, para achar concorrentes brasileiros que não aparecem nos rankings.
 - **Avaliações:** feed RSS de avaliações por app e por país.
 
 Antes de escrever o código, confirme o formato e os limites atuais de cada endpoint.
 
-**Armazenamento:** arquivos JSON ou um SQLite simples, com a data de cada coleta.
+**Armazenamento:** SQLite (`node:sqlite`, embutido no Node 22.13+), com a data de cada coleta. O banco fica em `data/`, fora do Git.
 
 **Análise:** agrupamento das reclamações com um modelo de linguagem.
 
@@ -96,7 +99,7 @@ Não construir agendamento, CI ou infraestrutura antes de existir o primeiro rel
 
 ## Entregável de cada frente
 
-**Tabela em Markdown, no chat**, com as colunas:
+**Tabela em Markdown, no chat**, e os relatórios gerados salvos em `reports/`. Colunas da tabela de candidatos:
 
 candidato · rotina ou problema · público estimado · E1 · E2 · C1 · C2 · C3 · C4 · total · concorrentes no Brasil · concorrentes fora · evidências (links) · status (confirmado ou hipótese)
 
@@ -128,8 +131,14 @@ Categorias de consumo: finanças, saúde e fitness, educação, produtividade e 
 ### Dashboard
 Página web local que lê o banco, sem infraestrutura extra.
 
+### Temas da Frente 3 (decididos em 09/12/2026)
+Calorias e dieta, treino por assinatura, orçamento pessoal, motoristas e entregadores de app, e prova de habilitação. A lista de apps de cada tema fica em `src/themes.js`.
+
+### Lição da análise: o ângulo importa mais que a função
+Nos rankings dos EUA, vários apps quase iguais faturam ao mesmo tempo, cada um com um ângulo próprio: menos atrito (Cal AI, foto do prato), público ou identidade (STNDRD, Sweat), método (MacroFactor) ou tempo de mercado (MyFitnessPal). Na análise das reclamações, a pergunta principal passa a ser qual público ou situação os apps existentes atendem mal no Brasil, e não só qual função falta.
+
 ### Em aberto
-O modelo de linguagem da Frente 3 e a chave de API serão decididos quando essa frente começar.
+O modelo de linguagem para agrupar as reclamações e a chave de API serão decididos quando essa etapa começar.
 
 ## Endpoints verificados em 09/12/2026
 
@@ -139,7 +148,8 @@ O modelo de linguagem da Frente 3 e a chave de API serão decididos quando essa 
 | Rankings (novo) | `https://rss.marketingtools.apple.com/api/v2/{pais}/apps/{top-free,top-paid}/100/apps.json` | Funciona, mas não tem a lista de maior faturamento nem filtro por categoria. O domínio antigo `rss.applemarketingtools.com` redireciona para este. Não será usado. |
 | Detalhes | `https://itunes.apple.com/lookup?id={ids}&country={pais}` | Aceita vários ids separados por vírgula. Traz `userRatingCount`, `averageUserRating`, `price`, `genres`, `description`, `currentVersionReleaseDate` e `languageCodesISO2A`. **Não** informa compras dentro do app. |
 | Compras dentro do app | `https://apps.apple.com/{pais}/app/id{id}` (HTML) | A página traz `"hasInAppPurchases":true` em JSON embutido. Os preços das assinaturas não aparecem no HTML estático. |
-| Avaliações | `https://itunes.apple.com/{pais}/rss/customerreviews/page={1..10}/id={id}/sortby=mostrecent/json` | 50 por página, 10 páginas: no máximo 500 avaliações recentes por app e por país. A página 11 retorna 400. Campos: nota, título, texto, versão, data, votos. |
+| Avaliações | `https://itunes.apple.com/{pais}/rss/customerreviews/page={1..10}/id={id}/sortby=mostrecent/json` | 50 por página, 10 páginas: no máximo 500 avaliações recentes por app e por país. A página 11 retorna 400. Campos: nota, título, texto, versão, data, votos. **Instável:** em 09/12/2026, depois de cerca de mil requisições no dia, passou a devolver status 200 com a lista vazia para qualquer app. |
+| Busca | `https://itunes.apple.com/search?term={termo}&country={pais}&entity=software` | Funciona. Usada para achar concorrentes fora dos rankings. |
 
 IDs de categoria: 6015 Finanças, 6013 Saúde e fitness, 6017 Educação, 6007 Produtividade, 6012 Estilo de vida.
 
