@@ -7,11 +7,15 @@ import { getJson, lookupUrl, parseLookupResult, reviewsUrl, parseReviews } from 
 import { openDb, saveDetails } from './db.js';
 
 const MAX_PAGES = 10;
+const DONE_AT = 450; // com isso já coletado, o app/país é considerado completo e é pulado
+const EMPTY_RETRIES = 2; // o feed às vezes devolve lista vazia; tenta de novo antes de desistir
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const themeArg = process.argv.indexOf('--theme');
 const only = themeArg > -1 ? process.argv[themeArg + 1] : null;
 
 const db = openDb();
 const insertTheme = db.prepare('INSERT OR REPLACE INTO theme_apps (theme, app_id, label) VALUES (?, ?, ?)');
+const countReviews = db.prepare('SELECT count(*) AS n FROM reviews WHERE app_id = ? AND country = ?');
 const upsertReview = db.prepare(`
   INSERT INTO reviews (review_id, app_id, country, fetched_at, rating, title, content, version, updated, vote_sum, vote_count, author)
   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -34,16 +38,27 @@ for (const [theme, { label, apps }] of Object.entries(THEMES)) {
         console.log(`pula ${tag}: ${d ? `${d.ratingCount} avaliações` : 'indisponível'}`);
         continue;
       }
+      const have = countReviews.get(id, country).n;
+      const expected = Math.min(DONE_AT, d.ratingCount);
+      if (have >= DONE_AT || (have > 0 && have >= d.ratingCount)) {
+        console.log(`já   ${tag}: ${have} avaliações no banco`);
+        continue;
+      }
       let total = 0;
       for (let page = 1; page <= MAX_PAGES; page++) {
-        let reviews;
-        try {
-          reviews = parseReviews(await getJson(reviewsUrl(id, country, page), { retries: 2 }));
-        } catch (err) {
-          if (!String(err.message).includes('HTTP 400')) console.error(`erro ${tag} página ${page}: ${err.message}`);
-          break;
+        let reviews = [];
+        let failed = false;
+        for (let attempt = 0; attempt <= EMPTY_RETRIES && !reviews.length; attempt++) {
+          if (attempt) await sleep(15000 * attempt);
+          try {
+            reviews = parseReviews(await getJson(reviewsUrl(id, country, page), { retries: 2 }));
+          } catch (err) {
+            if (!String(err.message).includes('HTTP 400')) console.error(`erro ${tag} página ${page}: ${err.message}`);
+            failed = true;
+            break;
+          }
         }
-        if (!reviews.length) break;
+        if (failed || !reviews.length) break;
         const at = new Date().toISOString();
         db.exec('BEGIN');
         for (const r of reviews) {
@@ -53,7 +68,9 @@ for (const [theme, { label, apps }] of Object.entries(THEMES)) {
         total += reviews.length;
         if (reviews.length < 50) break;
       }
-      if (total === 0) console.log(`VAZIO ${tag}: o feed não devolveu avaliações (${d.ratingCount} notas na loja)`);
+      const now = countReviews.get(id, country).n;
+      if (total > 0 && now < expected) console.log(`parc ${tag}: ${now} no banco (esperado ~${expected})`);
+      else if (total === 0) console.log(`VAZIO ${tag}: o feed não devolveu avaliações (${d.ratingCount} notas na loja)`);
       else console.log(`ok   ${tag}: ${total} avaliações (${d.ratingCount} notas na loja)`);
     }
   }
