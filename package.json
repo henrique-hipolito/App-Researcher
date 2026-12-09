@@ -1,0 +1,12 @@
+{
+  "name": "app-researcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Varredura da App Store (EUA x Brasil) para encontrar ideias de app",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "rankings": "node --disable-warning=ExperimentalWarning src/collect-rankings.js",
+    "report:rankings": "node --disable-warning=ExperimentalWarning src/report-rankings.js"
+  }
+}
