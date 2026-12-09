@@ -87,9 +87,12 @@ Não construir agendamento, CI ou infraestrutura antes de existir o primeiro rel
 
 ## Ordem de execução
 
-1. Frente 1, por pesquisa na web, sem código.
-2. Ferramenta de coleta e Frente 2.
-3. Frente 3.
+> Revisada em 09/12/2026: a varredura da App Store virou o foco. A Frente 1 fica para um segundo momento.
+
+1. Ferramenta de coleta e Frente 2.
+2. Frente 3.
+3. Dashboard local.
+4. Frente 1, por pesquisa na web, sem código.
 
 ## Entregável de cada frente
 
@@ -104,6 +107,43 @@ candidato · rotina ou problema · público estimado · E1 · E2 · C1 · C2 · 
 - Termos que o público brasileiro usa para buscar o problema.
 - Como divulgar de forma orgânica.
 - Principais riscos.
+
+## Ajustes de 09/12/2026
+
+### Foco
+Varredura da App Store por categoria, nos EUA e no Brasil. Prioridade para apps de assinatura, sem descartar os que não têm assinatura. Duas perguntas guiam a análise:
+
+1. **Funciona lá fora e é fraco aqui.** O app não tem equivalente no Brasil, ou tem um equivalente pouco usado, mal avaliado ou negligenciado, que deixa espaço para entrar com um marketing melhor.
+2. **Reclamações como fonte de ideias.** Avaliações de apps populares nos dois países, só no Brasil ou só lá fora, lidas em busca de lacunas ou de ideias totalmente novas. Isso vale tanto para avaliações brasileiras quanto para estrangeiras.
+
+Apps gigantes (Facebook, WhatsApp e afins) ficam de fora da análise.
+
+### Como medir "pouco usado no Brasil"
+- **Sinal principal:** a posição nos rankings de cada país (grátis, pagos, maior faturamento), comparada entre EUA e Brasil.
+- **Sinal secundário:** a diferença no número de avaliações do mesmo app nos dois países. Só conta quando a diferença é muito grande, porque apps em inglês naturalmente acumulam muito mais avaliações.
+
+### Escopo inicial
+Categorias de consumo: finanças, saúde e fitness, educação, produtividade e estilo de vida. Os 100 primeiros de cada lista. A ampliação vem aos poucos.
+
+### Dashboard
+Página web local que lê o banco, sem infraestrutura extra.
+
+### Em aberto
+O modelo de linguagem da Frente 3 e a chave de API serão decididos quando essa frente começar.
+
+## Endpoints verificados em 09/12/2026
+
+| Uso | Endpoint | O que foi observado |
+|---|---|---|
+| Rankings (legado) | `https://itunes.apple.com/{pais}/rss/{lista}/limit=100/genre={id}/json`, com `lista` = `topfreeapplications`, `toppaidapplications` ou `topgrossingapplications` | Funciona nos EUA e no Brasil, com filtro por categoria e com a lista de maior faturamento. Devolve no máximo 100 itens (`limit=200` também retorna 100). Campos: nome, id, preço, categoria, desenvolvedor, data de lançamento. |
+| Rankings (novo) | `https://rss.marketingtools.apple.com/api/v2/{pais}/apps/{top-free,top-paid}/100/apps.json` | Funciona, mas não tem a lista de maior faturamento nem filtro por categoria. O domínio antigo `rss.applemarketingtools.com` redireciona para este. Não será usado. |
+| Detalhes | `https://itunes.apple.com/lookup?id={ids}&country={pais}` | Aceita vários ids separados por vírgula. Traz `userRatingCount`, `averageUserRating`, `price`, `genres`, `description`, `currentVersionReleaseDate` e `languageCodesISO2A`. **Não** informa compras dentro do app. |
+| Compras dentro do app | `https://apps.apple.com/{pais}/app/id{id}` (HTML) | A página traz `"hasInAppPurchases":true` em JSON embutido. Os preços das assinaturas não aparecem no HTML estático. |
+| Avaliações | `https://itunes.apple.com/{pais}/rss/customerreviews/page={1..10}/id={id}/sortby=mostrecent/json` | 50 por página, 10 páginas: no máximo 500 avaliações recentes por app e por país. A página 11 retorna 400. Campos: nota, título, texto, versão, data, votos. |
+
+IDs de categoria: 6015 Finanças, 6013 Saúde e fitness, 6017 Educação, 6007 Produtividade, 6012 Estilo de vida.
+
+Limites de requisição: a Apple não publica limites para esses endpoints. A ideia é usar um intervalo conservador entre as chamadas e ajustar de acordo com o que acontecer na prática.
 
 ## Fora do escopo
 
