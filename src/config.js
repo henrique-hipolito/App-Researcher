@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 // Escopo da coleta. Amplie aos poucos.
 export const COUNTRIES = ['us', 'br'];
 
@@ -21,4 +23,4 @@ export const LIMIT = 100;
 // Intervalo entre requisições (ms). A Apple não publica limites; ficamos conservadores.
 export const REQUEST_DELAY_MS = Number(process.env.REQUEST_DELAY_MS ?? 1500);
 
-export const DB_PATH = new URL('../data/app-researcher.db', import.meta.url).pathname;
+export const DB_PATH = fileURLToPath(new URL('../data/app-researcher.db', import.meta.url));
