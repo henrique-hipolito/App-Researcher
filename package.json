@@ -14,6 +14,8 @@
     "iap": "node --disable-warning=ExperimentalWarning src/collect-iap.js",
     "report:gaps": "node --disable-warning=ExperimentalWarning src/report-gaps.js",
     "reviews": "node --disable-warning=ExperimentalWarning src/collect-reviews.js",
-    "report:reviews": "node --disable-warning=ExperimentalWarning src/report-reviews.js"
+    "report:reviews": "node --disable-warning=ExperimentalWarning src/report-reviews.js",
+    "export": "node --disable-warning=ExperimentalWarning src/export.js",
+    "import": "node --disable-warning=ExperimentalWarning src/import.js"
   }
 }

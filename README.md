@@ -13,3 +13,16 @@ npm run report:gaps -- --top 30     # gera reports/gaps-AAAA-MM-DD.md
 ```
 
 O escopo (países, categorias, listas, intervalo entre requisições) fica em `src/config.js`.
+
+## Coletar num computador e analisar em outro
+
+Os dados ficam em `data/app-researcher.db`, que não vai para o Git. Para levar a coleta para outro lugar:
+
+```bash
+npm run export   # gera exports/coleta.json.gz (vai para o Git)
+git add exports && git commit -m "Atualiza coleta" && git push
+```
+
+Do outro lado: `git pull` e depois `npm run import`.
+
+No Windows (PowerShell), o intervalo entre requisições se define com `$env:REQUEST_DELAY_MS=5000` antes do comando.
