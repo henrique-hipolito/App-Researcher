@@ -36,6 +36,8 @@ Os números de avaliações, posições e datas de lançamento são fatos da col
 - **Motoristas:** no Brasil, o produto que vende é o avaliador de corrida (R$/km em tempo real), e os existentes erram e travam.
 - **Orçamento:** os líderes brasileiros (Mobills, Organizze) estão se desgastando: preço subiu, plano grátis acabou, há anúncios no plano pago e sobram queixas de suporte e de Open Finance.
 
+- **Orçamento (leitura completa das 883 reclamações):** as principais queixas são bugs (30%), Open Finance que falha (28%), paywall e preço (21%) e cobrança indevida (15%). Hipótese: um app de lançamento manual, rápido e barato para quem está saindo do Mobills e do Organizze por preço ou anúncios. Ver `reports/orcamento-reclamacoes-2026-12-15.md`.
+
 Detalhes em `reports/analise-reclamacoes-2026-12-15.md`.
 
 ## Cuidados conhecidos
