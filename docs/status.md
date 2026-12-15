@@ -1,6 +1,6 @@
 # Status do projeto
 
-Atualizado em 09/12/2026. A spec está em [`spec.md`](spec.md).
+Atualizado em 15/12/2026. A spec está em [`spec.md`](spec.md).
 
 ## Onde estamos
 
@@ -9,8 +9,8 @@ Atualizado em 09/12/2026. A spec está em [`spec.md`](spec.md).
 | Ferramenta de coleta: rankings | Pronta. Coleta #1 feita em 09/12/2026: 5 categorias × 3 listas × 2 países, sem falhas. |
 | Ferramenta de coleta: detalhes e compras no app | Pronta. Detalhes de 2.262 apps (2.166 disponíveis nos EUA, 2.041 no Brasil). Compras no app verificadas para 369 apps. |
 | Frente 2: relatórios | Feitos: `reports/rankings-2026-12-09.md` e `reports/gaps-2026-12-09.md`. Falta a tabela de candidatos com as notas C1 a C4. |
-| Frente 3: coleta de avaliações | Código pronto, coleta **bloqueada**: o feed de avaliações da Apple devolve listas vazias desde 09/12/2026, por volta das 05h50 UTC. |
-| Frente 3: agrupamento com modelo de linguagem | Não iniciado. O modelo e a chave de API ainda serão decididos. |
+| Frente 3: coleta de avaliações | Feita em 13/12/2026, a partir do computador do Henrique: 14.375 avaliações, 30 apps, 48 combinações de app e país. Daqui do servidor o feed fica bloqueado (lista vazia), então a coleta deve ser rodada localmente. |
+| Frente 3: análise | Primeira leitura feita: `reports/analise-reclamacoes-2026-12-15.md` e `reports/reviews-2026-12-15.md`. O agrupamento completo com modelo de linguagem ainda não começou. |
 | Dashboard local | Não iniciado. |
 | Frente 1 (pesquisa de mudanças recentes) | Adiada para um segundo momento. |
 
@@ -30,6 +30,14 @@ Os números de avaliações, posições e datas de lançamento são fatos da col
   - Aprender Libras: Lingvano, de língua de sinais, tem 123 mil avaliações nos EUA e não tem português. No Brasil, Hand Talk tem 2,8 mil e LibrasLab 4,9 mil.
   - Astrologia: Co-Star e CHANI não têm português. No Brasil o líder tem 23 mil avaliações.
 
+## Achados da Frente 3 (15/12/2026)
+
+- **Padrão em todos os temas:** no Brasil, cerca de 20% das avaliações de 1 a 3 estrelas falam de cobrança confusa, cancelamento ou reembolso (cerca de 10% nos EUA em calorias e treino).
+- **Motoristas:** no Brasil, o produto que vende é o avaliador de corrida (R$/km em tempo real), e os existentes erram e travam.
+- **Orçamento:** os líderes brasileiros (Mobills, Organizze) estão se desgastando: preço subiu, plano grátis acabou, há anúncios no plano pago e sobram queixas de suporte e de Open Finance.
+
+Detalhes em `reports/analise-reclamacoes-2026-12-15.md`.
+
 ## Cuidados conhecidos
 
 - O campo de idiomas da loja não é confiável para apps brasileiros: muitos declaram só "EN".
@@ -38,7 +46,8 @@ Os números de avaliações, posições e datas de lançamento são fatos da col
 
 ## Próximos passos
 
-1. Coletar as avaliações dos 30 apps de `src/themes.js` quando o feed voltar.
-2. Escolher o modelo de linguagem e agrupar as reclamações por tema.
-3. Montar a tabela de candidatos com as notas C1 a C4 e o detalhamento dos 3 melhores.
-4. Dashboard local.
+1. Aprofundar motoristas (viabilidade técnica, GiGU e apps Android) e orçamento.
+2. Verificar a mudança no processo da CNH (Frente 1).
+3. Escolher o modelo de linguagem e agrupar as reclamações dos finalistas.
+4. Montar a tabela de candidatos com as notas C1 a C4 e o detalhamento dos 3 melhores.
+5. Dashboard local.
