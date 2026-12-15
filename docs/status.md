@@ -46,7 +46,7 @@ Detalhes em `reports/analise-reclamacoes-2026-12-15.md`.
 
 ## Próximos passos
 
-1. Aprofundar motoristas (viabilidade técnica, GiGU e apps Android) e orçamento.
+1. Aprofundamento feito (`reports/aprofundamento-motoristas-orcamento-2026-12-15.md`). Próximo: protótipo técnico do avaliador de corridas no iPhone e leitura completa das reclamações de orçamento.
 2. Verificar a mudança no processo da CNH (Frente 1).
 3. Escolher o modelo de linguagem e agrupar as reclamações dos finalistas.
 4. Montar a tabela de candidatos com as notas C1 a C4 e o detalhamento dos 3 melhores.
