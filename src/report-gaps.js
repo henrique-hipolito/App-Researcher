@@ -49,7 +49,7 @@ const out = [
   '',
   'Como ler:',
   '- **Razão EUA/BR**: avaliações nos EUA divididas pelas do Brasil. Apps em inglês acumulam naturalmente mais avaliações; só uma razão muito alta (centenas) indica uso baixo no Brasil.',
-  '- **Melhor posição no BR**: a melhor posição em qualquer lista e categoria coletada (top 100 de 5 categorias).',
+  `- **Melhor posição no BR**: a melhor posição em qualquer lista e categoria coletada (top 100 de ${Object.keys(GENRES).length} categorias).`,
   '- **Português**: idiomas declarados pelo desenvolvedor na loja.',
   '',
 ];
@@ -98,7 +98,7 @@ const weakRows = db.prepare(`
   GROUP BY r.genre_id, r.app_id
   ORDER BY d.avg_rating`).all(runId);
 out.push('## C. Populares no Brasil com nota baixa (top 20, nota < 4,2, 500+ avaliações)', '',
-  'Candidatos a ter as avaliações analisadas na Frente 3.', '',
+  'Candidatos a ter as avaliações analisadas na Frente A.', '',
   '| Categoria | App | Melhor posição | Listas | Aval. BR | Nota BR |', '|---|---|---:|---|---:|---:|',
   ...weakRows.map((w) => `| ${GENRES[w.genre_id]} | ${esc(w.name)} | ${w.best} | ${w.lists} | ${num(w.rating_count)} | ${stars(w.avg_rating)} |`), '');
 

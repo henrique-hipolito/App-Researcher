@@ -136,7 +136,7 @@ Substitui a ordem de execução anterior.
 1. **Rankings amplos.** Todas as categorias relevantes da App Store, nas três listas e nos dois países, top 100.
    - Ficam de fora Jogos (6014) e categorias obsoletas.
    - Candidatas: 6000 Negócios (só o que serve a autônomos), 6002 Utilidades, 6003 Viagem, 6004 Esportes, 6006 Referência, 6007 Produtividade, 6008 Foto e vídeo, 6010 Navegação, 6011 Música, 6012 Estilo de vida, 6013 Saúde e fitness, 6015 Finanças, 6016 Entretenimento, 6017 Educação, 6018 Livros, 6020 Medicina, 6023 Comida e bebida, 6024 Compras, 6027 Design gráfico. Também 6001 Tempo, 6005 Redes sociais e 6009 Notícias, com menos prioridade.
-   - **Confirmar os ids na primeira coleta.**
+   - **Ids confirmados e coleta feita em 15/12/2026.** As 22 categorias estão em `src/config.js`. Ficaram de fora também 6026 (Para desenvolvedores) e 6021, 6022, 6025 e 6061 (obsoletas ou sem lista própria).
 2. **Seleção automática de apps** para coletar avaliações. A lista vira dado, e não mais escolha manual em `src/themes.js`. Sinais:
    - bem colocado no ranking com nota baixa ou muitas reclamações;
    - diferença muito grande de avaliações EUA/Brasil, ou ausente no Brasil;

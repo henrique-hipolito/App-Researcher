@@ -4,17 +4,17 @@ Atualizado em 16/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi uma varredura estreita: 5 categorias, 5 temas escolhidos à mão, 30 apps e contagem por palavra-chave. Ela gerou achados reais, mas foi avaliada como rasa e com poucas alternativas. **O próximo trabalho é a versão ampla** (spec, "Plano da versão ampla").
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: o passo 1 (rankings e detalhes de 22 categorias) está concluído. O próximo é o passo 2, a seleção automática de apps.**
 
 ## Onde estamos
 
 | Etapa | Situação |
 |---|---|
-| Coletor de rankings | Pronto. Coleta #1 em 09/12/2026: 5 categorias (6015, 6013, 6017, 6007, 6012) × 3 listas × 2 países, cerca de 2.950 posições e 2.262 apps distintos, sem falhas. |
-| Detalhes e compras no app | Prontos. Detalhes de 2.262 apps (2.166 disponíveis nos EUA, 2.041 no Brasil). Compras no app verificadas para 369 apps: no Brasil, 139 com e 130 sem; nos EUA, 81 com e 19 sem. |
+| Rankings amplos (passo 1) | **Concluído na noite de 15/12/2026** (16/12 em UTC, data usada nos arquivos): 22 categorias × 3 listas × 2 países, 132 listas sem falhas, 13.062 posições e 9.530 apps distintos. Está no banco do PC do Henrique como coleta #1. A coleta estreita de 09/12/2026 não está nesse banco, só nos relatórios. |
+| Detalhes e compras no app | Detalhes dos 9.530 apps (9.172 disponíveis nos EUA, 8.569 no Brasil). Compras no app não foram verificadas nesta coleta, então aparecem como "?" no relatório. Na de 09/12 foram 369 apps. |
 | Coletor de avaliações | Pronto e retomável. Coleta de 13/12/2026, feita no PC do Henrique: 14.375 avaliações, 30 apps, 48 combinações de app e país, 6.096 de 1 a 3 estrelas. No servidor da nuvem o feed fica bloqueado. |
 | Exportação e importação pelo Git | Prontas. `exports/coleta.json.gz` tem as 14.375 avaliações. |
-| Frente C (ex-Frente 2) | Parcial: só o top 30 de faturamento em 5 categorias (`reports/rankings-2026-12-09.md`, `reports/gaps-2026-12-09.md`). Faltam as listas grátis e pagos, as outras categorias e a leitura de avaliações para esses casos. |
+| Frente C (ex-Frente 2) | Parcial: top 30 de faturamento nas 22 categorias (`reports/rankings-2026-12-16.md`, `reports/gaps-2026-12-16.md`). As listas grátis e pagos foram coletadas, mas ainda não analisadas. Falta a leitura de avaliações. |
 | Frente A | Parcial: 5 temas escolhidos à mão, de 4 a 7 apps cada. Leitura completa só em orçamento. |
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
 | Frente D (ex-Frente 1) | Não iniciada. Há uma pista a verificar: mudança no processo da CNH. |
@@ -24,12 +24,14 @@ A primeira rodada foi uma varredura estreita: 5 categorias, 5 temas escolhidos �
 
 ## Relatórios existentes
 
-Todos usam a numeração antiga das frentes.
+Os anteriores a 16/12/2026 usam a numeração antiga das frentes.
 
 | Arquivo | Conteúdo |
 |---|---|
 | `reports/rankings-2026-12-09.md` | Top 30 de faturamento nos EUA × presença no Brasil, por categoria |
 | `reports/gaps-2026-12-09.md` | Parte A: situação no Brasil do top 30 americano (razão de avaliações EUA/BR). Parte B: líderes brasileiros. Parte C: populares no Brasil com nota baixa |
+| `reports/rankings-2026-12-16.md` | **Versão ampla:** top 30 de faturamento nos EUA × Brasil, 22 categorias |
+| `reports/gaps-2026-12-16.md` | **Versão ampla:** mesmas partes A, B e C, 22 categorias |
 | `reports/reviews-2026-12-15.md` | Tabela por tema e avaliações negativas mais votadas |
 | `reports/analise-reclamacoes-2026-12-15.md` | Primeira leitura dos 5 temas, por palavra-chave mais cerca de 260 avaliações lidas |
 | `reports/aprofundamento-motoristas-orcamento-2026-12-15.md` | Pontuação: avaliador de corridas 16, orçamento simples 15, controle de ganhos do motorista 12, com fontes da web |
@@ -47,7 +49,21 @@ Todos usam a numeração antiga das frentes.
 
 Os números de avaliações, posições e datas são fatos da coleta. As interpretações são hipóteses, salvo indicação.
 
-### Frente C: rankings EUA × Brasil
+### Varredura ampla (passo 1, 22 categorias)
+- **Top 30 de faturamento nos EUA, 660 apps:** 305 presentes no Brasil, 106 sem português mas ranqueando, 100 sem português, 99 indisponíveis e 50 em português mas fora dos rankings.
+- **Mais ausências nos rankings brasileiros** (de 30): Esportes 24, Finanças 23, Navegação 18, Comida e bebida 16, Medicina 15, Compras 14, Saúde e fitness 14.
+- **Ausência não é oportunidade por si só.** Boa parte são serviços presos aos EUA (bancos, streaming, NFL, telefonia). O passo 2 precisa separar isso.
+- **Populares no Brasil com nota baixa:** 35 apps (parte C do relatório). Muitos são de governo, banco ou plano de saúde, em que o problema é do serviço e não do app.
+- **Grupos que apareceram e ainda não foram investigados** (pistas, não candidatos):
+  - coparentalidade: TalkingParents (#23 em Produtividade) e AppClose (#21);
+  - orçamento e fatura para autônomo de obra: SimplyWise (#12 em Negócios), Invoice Maker (#14), Joist (#15), Invoice2go (#16);
+  - navegação por atividade: caça, pesca, off-road, caminhão e motorhome (onX, HuntWise, Trucker Path, Hammer, RV LIFE);
+  - planejamento de refeições: Whipp (#5 em Comida e bebida), TapCook (#4), Potto (#17), eMeals (#20);
+  - alfabetização infantil: Reading.com (#21 em Educação);
+  - autocuidado com bichinho virtual: Finch (#15 em Saúde e fitness, 786 mil avaliações nos EUA e 2,4 mil no Brasil);
+  - revenda de usados: ThriftAI (#14 em Compras).
+
+### Frente C: rankings EUA × Brasil (coleta de 09/12, 5 categorias)
 - **Do top 30 de faturamento americano nas 5 categorias (150 apps):** 75 presentes no Brasil, 30 sem português, 22 indisponíveis, 16 em português mas fora dos rankings, 7 sem português mas ranqueando.
 - **Razão de avaliações EUA/BR:** apps saudáveis ficam entre 4 e 20 vezes. Acima de cerca de 100 vezes é sinal forte.
 - **Motoristas:** MileIQ, Everlance, Gridwise e Solo estão no top 30 de faturamento em Finanças nos EUA e indisponíveis no Brasil. No Brasil, o produto que vende é outro (ver Frente A).
@@ -100,8 +116,8 @@ Os números de avaliações, posições e datas são fatos da coleta. As interpr
 
 Seguir o plano da versão ampla da spec:
 
-1. Ampliar `src/config.js` para todas as categorias relevantes e rodar a coleta de rankings e detalhes. Pode rodar no servidor; só as avaliações precisam do PC.
-2. Criar o script de seleção automática de apps por sinais, substituindo `src/themes.js` como fonte da lista de coleta.
+1. ~~Ampliar `src/config.js` e rodar a coleta de rankings e detalhes.~~ Feito em 15/12/2026.
+2. **(próximo)** Criar o script de seleção automática de apps por sinais, substituindo `src/themes.js` como fonte da lista de coleta.
 3. Coleta de avaliações no PC do Henrique, em lotes, depois `npm run export` e push.
 4. Decidir com o Henrique o modelo de linguagem e a chave, e então agrupar as reclamações e os pedidos.
 5. Montar `docs/candidatos.md` com 30 a 50 ideias das frentes A, B, C e D.
@@ -110,5 +126,6 @@ Seguir o plano da versão ampla da spec:
 
 ## Pendências com o Henrique
 - Escolha do modelo de linguagem e da chave de API para o agrupamento.
+- `npm run export` não leva os rankings, só avaliações, temas e detalhes dos apps dos temas. Enquanto a análise for no PC dele, não atrapalha. Para analisar em outra máquina, é preciso coletar de novo ou ampliar a exportação.
 - PR do branch `claude/laughing-carson-jr0d1y` para o `main`: oferecido, sem resposta.
 - Ele vai passar a trabalhar com o Claude Code no próprio PC. O `CLAUDE.md` na raiz tem o contexto para isso.
