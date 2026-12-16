@@ -21,7 +21,9 @@ Node.js 22.13+ (ele usa Node 24 no Windows, PowerShell), ESM, sem dependências,
 ```bash
 npm run rankings          # rankings → data/app-researcher.db
 npm run details           # lookup de todos os apps coletados
-npm run reviews           # avaliações dos apps de src/themes.js (retomável)
+npm run select            # seleção automática de apps (regras em src/selection-rules.js)
+npm run competitors       # concorrentes brasileiros por busca (src/needs.js; REQUEST_DELAY_MS=3500)
+npm run reviews           # avaliações dos apps selecionados (retomável; -- --max 50 para lotes)
 npm run export            # data → exports/coleta.json.gz (vai para o Git)
 npm run import            # exports/coleta.json.gz → data (mescla)
 ```

@@ -17,6 +17,8 @@ const insert = (table, rows, verb) => {
 db.exec('BEGIN');
 const nr = insert('reviews', data.reviews, 'IGNORE');
 insert('theme_apps', data.theme_apps, 'IGNORE');
+insert('selected_apps', data.selected_apps ?? [], 'REPLACE');
+insert('review_fetches', data.review_fetches ?? [], 'REPLACE');
 insert('app_details', data.app_details, 'REPLACE');
 db.exec('COMMIT');
 console.log(`Exportação de ${data.exported_at}: ${nr} avaliações novas de ${data.reviews.length}.`);

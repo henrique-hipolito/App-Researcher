@@ -45,6 +45,10 @@ export function lookupUrl(ids, country) {
   return `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=${country}`;
 }
 
+export function searchUrl(term, country, limit = 25) {
+  return `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&country=${country}&entity=software&limit=${limit}`;
+}
+
 export function appPageUrl(appId, country) {
   return `https://apps.apple.com/${country}/app/id${appId}`;
 }

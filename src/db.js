@@ -77,11 +77,45 @@ export function openDb(path = DB_PATH) {
     );
     CREATE INDEX IF NOT EXISTS reviews_app ON reviews(app_id, country);
 
+    -- Apps e países cuja coleta de avaliações terminou sem erro.
+    CREATE TABLE IF NOT EXISTS review_fetches (
+      app_id      TEXT NOT NULL,
+      country     TEXT NOT NULL,
+      finished_at TEXT NOT NULL,
+      total       INTEGER NOT NULL,
+      PRIMARY KEY (app_id, country)
+    );
+
     CREATE TABLE IF NOT EXISTS theme_apps (
       theme  TEXT NOT NULL,
       app_id TEXT NOT NULL,
       label  TEXT,
       PRIMARY KEY (theme, app_id)
+    );
+
+    -- Apps escolhidos para a coleta de avaliações. source: 'sinais' (npm run select) ou 'busca' (npm run competitors).
+    CREATE TABLE IF NOT EXISTS selected_apps (
+      app_id       TEXT PRIMARY KEY,
+      source       TEXT NOT NULL,
+      name         TEXT,
+      genre        TEXT,
+      fronts       TEXT,
+      signals      TEXT,
+      score        REAL,
+      main_country TEXT NOT NULL,
+      selected_at  TEXT NOT NULL
+    );
+
+    -- Resultados da Search API, por necessidade e termo.
+    CREATE TABLE IF NOT EXISTS search_results (
+      need       TEXT NOT NULL,
+      term       TEXT NOT NULL,
+      country    TEXT NOT NULL,
+      position   INTEGER NOT NULL,
+      app_id     TEXT NOT NULL,
+      relevant   INTEGER NOT NULL,
+      fetched_at TEXT NOT NULL,
+      PRIMARY KEY (term, country, position)
     );
 
     -- Compras dentro do app, lidas da página pública (a API de lookup não informa).

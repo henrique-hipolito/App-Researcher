@@ -1,4 +1,4 @@
-// Exporta avaliações, detalhes e temas para exports/coleta.json.gz, um arquivo que vai para o Git.
+// Exporta avaliações, detalhes, temas e a seleção de apps para exports/coleta.json.gz, um arquivo que vai para o Git.
 // Assim os dados coletados num computador chegam a qualquer outro com um git pull.
 // Uso: npm run export
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,9 @@ const data = {
   exported_at: new Date().toISOString(),
   reviews: db.prepare('SELECT * FROM reviews').all(),
   theme_apps: db.prepare('SELECT * FROM theme_apps').all(),
-  app_details: db.prepare('SELECT * FROM app_details WHERE app_id IN (SELECT app_id FROM theme_apps)').all(),
+  selected_apps: db.prepare('SELECT * FROM selected_apps').all(),
+  review_fetches: db.prepare('SELECT * FROM review_fetches').all(),
+  app_details: db.prepare('SELECT * FROM app_details WHERE app_id IN (SELECT app_id FROM theme_apps UNION SELECT app_id FROM selected_apps)').all(),
 };
 mkdirSync('exports', { recursive: true });
 const buf = gzipSync(JSON.stringify(data));

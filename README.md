@@ -10,7 +10,9 @@ npm run report:rankings -- --top 30 # gera reports/rankings-AAAA-MM-DD.md
 npm run details                     # detalhes (lookup) de todos os apps coletados, nos EUA e no Brasil
 npm run iap -- --top 20             # compras dentro do app, pela página pública (lento: 1 página por app)
 npm run report:gaps -- --top 30     # gera reports/gaps-AAAA-MM-DD.md
-npm run reviews                     # avaliações dos apps de src/themes.js (retomável; só funciona fora da nuvem)
+npm run select                      # escolhe, por sinais, os apps que terão avaliações coletadas (regras em src/selection-rules.js)
+npm run competitors                 # busca concorrentes brasileiros das necessidades de src/needs.js
+npm run reviews -- --max 50         # avaliações dos apps selecionados, em lotes (retomável; só funciona fora da nuvem)
 npm run report:reviews              # gera reports/reviews-AAAA-MM-DD.md
 ```
 

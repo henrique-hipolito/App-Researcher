@@ -13,6 +13,8 @@
     "details": "node --disable-warning=ExperimentalWarning src/collect-details.js",
     "iap": "node --disable-warning=ExperimentalWarning src/collect-iap.js",
     "report:gaps": "node --disable-warning=ExperimentalWarning src/report-gaps.js",
+    "select": "node --disable-warning=ExperimentalWarning src/select-apps.js",
+    "competitors": "node --disable-warning=ExperimentalWarning src/find-competitors.js",
     "reviews": "node --disable-warning=ExperimentalWarning src/collect-reviews.js",
     "report:reviews": "node --disable-warning=ExperimentalWarning src/report-reviews.js",
     "export": "node --disable-warning=ExperimentalWarning src/export.js",

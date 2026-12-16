@@ -145,6 +145,7 @@ Substitui a ordem de execução anterior.
    - concorrentes brasileiros achados pela Search API para os candidatos da Frente C.
 
    Meta: de 150 a 300 apps.
+   - **Feito em 16/12/2026:** `npm run select` (sinais, cotas, exclusões e teto por nicho) e `npm run competitors` (Search API). As regras ficam em `src/selection-rules.js` e `src/needs.js`.
 3. **Coleta de avaliações no PC do Henrique,** porque o feed é bloqueado no servidor da nuvem. São até 500 por app e país.
    - É longa: cerca de 300 apps × 2 países × 10 páginas, o que dá até 6 mil requisições, várias horas com intervalo de 5 s.
    - O coletor retoma de onde parou, então pode rodar em lotes ao longo de dias.
@@ -195,10 +196,14 @@ Cada sessão começa do zero. Por isso tudo o que importa precisa estar escrito 
   - `theme_apps` (PK theme, app_id).
 - `src/collect-*.js` e `src/report-*.js`: um comando por etapa (ver o README).
 - `src/collect-reviews.js`:
-  - retoma de onde parou: pula app e país com 450 ou mais avaliações, ou quando já cobriu o total da loja;
+  - lê a lista de `selected_apps` e coleta primeiro o país principal de cada app;
+  - retoma de onde parou: pula app e país já concluídos (tabela `review_fetches`) ou com 450 ou mais avaliações;
+  - para sozinho depois de 5 apps seguidos sem avaliações, sinal de bloqueio;
   - tenta de novo quando o feed vem vazio;
   - só coleta num país se a loja tiver pelo menos 30 avaliações.
-- `src/themes.js`: lista manual de apps por tema, usada até agora. Será substituída pela seleção automática (passo 2 do plano).
+- `src/selection-rules.js` e `src/select-apps.js`: seleção automática. Grava em `selected_apps`.
+- `src/needs.js` e `src/find-competitors.js`: necessidades da Frente C, termos de busca em português e concorrentes achados. Grava em `search_results` e `selected_apps`.
+- `src/themes.js`: lista manual da primeira rodada. Só é usada com `npm run reviews -- --themes` e em `npm run report:reviews`.
 
 ## Endpoints verificados em 09/12/2026
 
