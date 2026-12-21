@@ -126,6 +126,34 @@ export function openDb(path = DB_PATH) {
       has_iap    INTEGER,
       PRIMARY KEY (app_id, country)
     );
+
+    -- Um lote enviado à Batch API (npm run group).
+    CREATE TABLE IF NOT EXISTS llm_batches (
+      batch_id   TEXT PRIMARY KEY,
+      created_at TEXT NOT NULL,
+      model      TEXT NOT NULL,
+      n          INTEGER NOT NULL,
+      worst_usd  REAL NOT NULL,
+      status     TEXT NOT NULL,         -- 'enviado' ou 'concluido'
+      cost_usd   REAL,
+      ids        TEXT NOT NULL          -- JSON {custom_id: [review_id do #1, #2, ...]}, gravado no envio
+    );
+
+    -- Agrupamento das avaliações de um app num país. result: JSON com resumo, reclamacoes, pedidos e elogios.
+    CREATE TABLE IF NOT EXISTS review_groups (
+      app_id        TEXT NOT NULL,
+      country       TEXT NOT NULL,
+      model         TEXT NOT NULL,
+      batch_id      TEXT,
+      status        TEXT NOT NULL,      -- 'ok', 'cortado' (bateu no teto de saída), 'recusado' ou 'erro'
+      n_reviews     INTEGER NOT NULL,
+      result        TEXT,
+      input_tokens  INTEGER,
+      output_tokens INTEGER,
+      cost_usd      REAL,
+      finished_at   TEXT NOT NULL,
+      PRIMARY KEY (app_id, country)
+    );
   `);
   return db;
 }

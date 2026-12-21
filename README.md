@@ -13,6 +13,9 @@ npm run report:gaps -- --top 30     # gera reports/gaps-AAAA-MM-DD.md
 npm run select                      # escolhe, por sinais, os apps que terão avaliações coletadas (regras em src/selection-rules.js)
 npm run competitors                 # busca concorrentes brasileiros das necessidades de src/needs.js
 npm run reviews -- --max 50         # avaliações dos apps selecionados, em lotes (retomável; só funciona fora da nuvem)
+npm run group -- --dry-run          # agrupamento com Claude Haiku 5.5: só estimativa, sem chamar a API
+npm run group -- --test             # agrupa 10 apps e países (precisa de $env:ANTHROPIC_API_KEY; teto em $env:MAX_USD, padrão 1)
+npm run group                       # agrupa o resto pela Batch API, parando se o teto de gasto for atingido
 npm run report:reviews              # gera reports/reviews-AAAA-MM-DD.md
 ```
 

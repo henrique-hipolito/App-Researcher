@@ -24,6 +24,7 @@ npm run details           # lookup de todos os apps coletados
 npm run select            # seleção automática de apps (regras em src/selection-rules.js)
 npm run competitors       # concorrentes brasileiros por busca (src/needs.js; REQUEST_DELAY_MS=3500)
 npm run reviews           # avaliações dos apps selecionados (retomável; -- --max 50 para lotes)
+npm run group             # agrupamento com Haiku 5.5 pela Batch API (-- --dry-run, -- --test; teto $env:MAX_USD)
 npm run export            # data → exports/coleta.json.gz (vai para o Git)
 npm run import            # exports/coleta.json.gz → data (mescla)
 ```

@@ -20,7 +20,7 @@ A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada c
 | Frente A | Parcial: 5 temas escolhidos à mão, de 4 a 7 apps cada. Leitura completa só em orçamento. |
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
 | Frente D (ex-Frente 1) | Não iniciada. Há uma pista a verificar: mudança no processo da CNH. |
-| Agrupamento com modelo de linguagem | Não iniciado. Modelo escolhido: Claude Haiku 5.5, pela Batch API. Falta a chave de API. |
+| Agrupamento com modelo de linguagem | Script pronto em 20/12/2026 (`npm run group`, `src/group-reviews.js`), sem chamada paga ainda. Faz um resumo por app e país com Claude Haiku 5.5 pela Batch API e gera saída em JSON validado por esquema. Tem teto de gasto (`$env:MAX_USD`, padrão US$ 1): antes de cada lote, soma o gasto real com o pior caso do lote e para se passar do teto. A simulação (`-- --dry-run`) deu 443 combinações pendentes, custo provável de cerca de US$ 0,54 e pior caso de US$ 0,99, supondo 2,5 caracteres por token. O teste (`-- --test`, 10 apps) usa `count_tokens` para medir a razão real. Falta a chave de API. |
 | Tabela de candidatos (`docs/candidatos.md`) | Não existe. Só há a pontuação de 3 candidatos em `reports/aprofundamento-motoristas-orcamento-2026-12-15.md`. |
 | Dashboard local | Não iniciado. |
 

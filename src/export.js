@@ -12,6 +12,8 @@ const data = {
   theme_apps: db.prepare('SELECT * FROM theme_apps').all(),
   selected_apps: db.prepare('SELECT * FROM selected_apps').all(),
   review_fetches: db.prepare('SELECT * FROM review_fetches').all(),
+  review_groups: db.prepare('SELECT * FROM review_groups').all(),
+  llm_batches: db.prepare('SELECT * FROM llm_batches').all(),
   app_details: db.prepare('SELECT * FROM app_details WHERE app_id IN (SELECT app_id FROM theme_apps UNION SELECT app_id FROM selected_apps)').all(),
 };
 mkdirSync('exports', { recursive: true });
