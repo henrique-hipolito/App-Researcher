@@ -1,10 +1,10 @@
 # Status do projeto
 
-Atualizado em 16/12/2026. A spec, com as frentes A, B, C e D e o plano da versão ampla, está em [`spec.md`](spec.md).
+Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versão ampla, está em [`spec.md`](spec.md).
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) estão concluídos. O próximo é o passo 3, a coleta de avaliações no PC do Henrique.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) e 3 (avaliações de 301 dos 303 apps) estão concluídos. O próximo é o passo 4, agrupar reclamações e pedidos, que depende da escolha do modelo de linguagem e da chave.**
 
 ## Onde estamos
 
@@ -13,9 +13,9 @@ A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada c
 | Rankings amplos (passo 1) | **Concluído na noite de 15/12/2026** (16/12 em UTC, data usada nos arquivos): 22 categorias × 3 listas × 2 países, 132 listas sem falhas, 13.062 posições e 9.530 apps distintos. Está no banco do PC do Henrique como coleta #1. A coleta estreita de 09/12/2026 não está nesse banco, só nos relatórios. |
 | Detalhes e compras no app | Detalhes dos 9.530 apps (9.172 disponíveis nos EUA, 8.569 no Brasil). Compras no app não foram verificadas nesta coleta, então aparecem como "?" no relatório. Na de 09/12 foram 369 apps. |
 | Seleção automática (passo 2) | **Concluída em 16/12/2026:** 250 apps por sinais (A: 100, B: 120, C: 80, com repetidos entre frentes) e 53 concorrentes brasileiros achados por busca. Total de 303. |
-| Coleta da versão ampla (passo 3) | Testada com 3 apps em 16/12/2026. Faltam 495 combinações de app e país: até cerca de 7 horas com intervalo de 5 s. |
+| Coleta da versão ampla (passo 3) | **Concluída em 20/12/2026** no PC do Henrique: 488 de 495 combinações de app e país. O banco tem 133.031 avaliações, das quais 126.518 são dos apps selecionados (53.118 BR e 73.400 EUA). 301 dos 303 apps têm avaliações, 249 têm 100 ou mais e 166 têm 450 ou mais. Sem avaliações: Unfollowers e DIABLO Super Biker. Ficaram vazias 7 combinações de apps pequenos, com notas mas sem texto. O Home AI veio vazio na primeira passada e completo na segunda. O feed não bloqueou. |
 | Coletor de avaliações | Pronto e retomável. Coleta de 13/12/2026, feita no PC do Henrique: 14.375 avaliações, 30 apps, 48 combinações de app e país, 6.096 de 1 a 3 estrelas. No servidor da nuvem o feed fica bloqueado. |
-| Exportação e importação pelo Git | Prontas. `exports/coleta.json.gz` tem as 14.375 avaliações. |
+| Exportação e importação pelo Git | Prontas. `exports/coleta.json.gz` tem 133.031 avaliações e 638 detalhes (14,1 MB). |
 | Frente C (ex-Frente 2) | Parcial: top 30 de faturamento nas 22 categorias (`reports/rankings-2026-12-16.md`, `reports/gaps-2026-12-16.md`). As listas grátis e pagos foram coletadas, mas ainda não analisadas. Falta a leitura de avaliações. |
 | Frente A | Parcial: 5 temas escolhidos à mão, de 4 a 7 apps cada. Leitura completa só em orçamento. |
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
@@ -129,8 +129,8 @@ Seguir o plano da versão ampla da spec:
 
 1. ~~Ampliar `src/config.js` e rodar a coleta de rankings e detalhes.~~ Feito em 15/12/2026.
 2. ~~Criar a seleção automática de apps por sinais.~~ Feito em 16/12/2026.
-3. **(próximo)** Coleta de avaliações no PC do Henrique, em lotes, depois `npm run export` e push.
-4. Decidir com o Henrique o modelo de linguagem e a chave, e então agrupar as reclamações e os pedidos.
+3. ~~Coleta de avaliações no PC do Henrique, depois `npm run export` e push.~~ Feito em 20/12/2026.
+4. **(próximo)** Decidir com o Henrique o modelo de linguagem e a chave, e então agrupar as reclamações e os pedidos.
 5. Montar `docs/candidatos.md` com 30 a 50 ideias das frentes A, B, C e D.
 6. Revisão adversária, aprofundamento e validação barata dos melhores.
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
@@ -138,6 +138,8 @@ Seguir o plano da versão ampla da spec:
 ## Pendências com o Henrique
 - Escolha do modelo de linguagem e da chave de API para o agrupamento.
 - `npm run export` não leva os rankings, só avaliações, temas e detalhes dos apps dos temas. Enquanto a análise for no PC dele, não atrapalha. Para analisar em outra máquina, é preciso coletar de novo ou ampliar a exportação.
-- `npm run report:reviews` ainda usa a lista antiga de temas. Adaptar quando a coleta nova terminar.
+- `npm run report:reviews` ainda usa a lista antiga de temas. A coleta nova terminou; falta adaptar o relatório para `selected_apps`.
+- DIABLO Super Biker entrou pela busca de concorrentes, mas parece jogo. Conferir o filtro de jogos em `src/find-competitors.js`.
+- `reports/independente/etapa1-lista-de-temas.md`, de outra sessão, foi parar no commit e9dd386. Falta ele dizer se tira do Git (o arquivo fica no disco).
 - PR do branch `claude/laughing-carson-jr0d1y` para o `main`: oferecido, sem resposta.
 - Ele vai passar a trabalhar com o Claude Code no próprio PC. O `CLAUDE.md` na raiz tem o contexto para isso.
