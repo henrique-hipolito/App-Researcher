@@ -40,16 +40,16 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 
 | # | Candidato | Frentes | Mercado | E1 | E2 | C1 | C2 | C3 | C4 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Registro de quilometragem barato e confiável | B (C?) | EUA (BR?) | sim | sim | 5 | 5 | 5 | 3 | **18** |
-| 2 | Agenda de autônomo com confirmação e lembrete automáticos | A | BR | sim | risco | 5 | 4 | 4 | 3 | **16** |
-| 3 | PDV e estoque para lojinha, com grade e Pix | A | BR | sim | risco | 5 | 4 | 4 | 3 | **16** |
-| 4 | Gestão de pelada e time amador | A, C | BR | sim | sim | 5 | 4 | 3 | 4 | **16** |
-| 5 | Registro de treino que não perde dados (offline + Apple Watch) | A | BR | sim | sim | 5 | 4 | 4 | 3 | **16** |
-| 6 | Rotina do bebê em português, com dois cuidadores | A, C | BR | sim | sim | 5 | 4 | 4 | 3 | **16** |
-| 7 | Acompanhamento de tratamento com GLP-1 | A, C, D? | BR | sim | risco | 5 | 5 | 4 | 2 | **16** |
-| 8 | Contador de calorias simples com base brasileira | A, C | BR | sim | sim | 5 | 5 | 4 | 2 | **16** |
-| 9 | Devocional e leitura bíblica com foco (bloqueio de apps) | A, B | BR (EUA) | sim | risco | 5 | 4 | 4 | 3 | **16** |
-| 10 | Rotas e paradas para caminhoneiro | C | BR | sim | risco | 5 | 4 | 3? | 4 | **16** |
+| 1 | Registro de quilometragem barato e confiável | B (C?) | EUA (BR?) | sim | risco | 5 | 5 | 5 | 2 | **17** ↓ |
+| 2 | Agenda de autônomo com confirmação e lembrete automáticos | A | BR | sim | sim | 5 | 4 | 4 | 2 | **15** ↓ |
+| 3 | PDV e estoque para lojinha, com grade e Pix | A | BR | sim | risco | 5 | 4 | 3 | 2 | **14** ↓ |
+| 4 | Gestão de pelada e time amador | A, C | BR | sim | sim | 5 | 4 | 3 | 4 | **16** = |
+| 5 | Registro de treino que não perde dados (offline + Apple Watch) | A | BR | sim | sim | 5 | 4 | 4 | 1 | **14** ✗ |
+| 6 | Rotina do bebê em português, com dois cuidadores | A, C | BR | sim | sim | 5 | 4 | 4 | 2 | **15** ↓ |
+| 7 | Acompanhamento de tratamento com GLP-1 | A, C, D | BR | sim | risco | 5 | 5 | 4 | 1 | **15** ↓ |
+| 8 | Contador de calorias simples com base brasileira | A, C | BR | sim | sim | 5 | 5 | 4 | 1 | **15** ✗ |
+| 9 | Devocional e leitura bíblica com foco (bloqueio de apps) | A, B | BR (EUA) | sim | risco | 5 | 4 | 4 | 2 | **15** ↓ |
+| 10 | Rotas e paradas para caminhoneiro | C | BR | sim | risco | 5 | 2 | 2 | 4 | **13** ✗ |
 | 11 | Finanças pessoais com lançamento manual e previsão de saldo | A | BR | sim | sim | 4 | 5 | 4 | 2 | **15** |
 | 12 | Escala de plantão para profissionais de saúde | A | BR | sim | sim | 5 | 3 | 4 | 3 | **15** |
 | 13 | Meditação e sono com narração brasileira | A, B, C | BR | sim | risco | 4 | 4 | 4 | 3 | **15** |
@@ -84,7 +84,72 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 42 | Aprender Libras | C | BR | sim | risco | 3 | 3 | 3 | 3 | **12** |
 | 43 | Planejador de viagem que importa reservas, em português | C | BR | sim | sim | 2 | 3 | 3 | 3 | **11** |
 
-**Os 10 primeiros vão para a revisão adversária (passo 6):** 1 a 10. Há um empate em 16 pontos que deixa os candidatos 11 a 17 logo atrás, a 1 ponto; vale revisar alguns deles juntos.
+Nas linhas 1 a 10, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Ver a seção "Revisão adversária". Os candidatos 11 a 43 ainda não foram revisados.
+
+## Revisão adversária dos 10 primeiros (21/12/2026)
+
+Objetivo: tentar derrubar cada candidato.
+- **Concorrência escondida:** busca na loja pelos termos que o público usaria, com `npm run review-search`; detalhes em `reports/revisao-busca-2026-12-21.md`.
+- **Riscos técnicos e regras:** pesquisa na web; fontes no fim desta seção.
+
+A busca achou concorrentes grandes que não estavam nos rankings coletados, o que derrubou ou enfraqueceu 9 dos 10.
+
+### Achado que vale para todos
+
+Os dados são só da App Store. Públicos que usam mais Android aparecem pequenos aqui, e isso pode ser falta de iPhone, não falta de demanda. É hipótese: a fatia de Android no Brasil não foi verificada. Caminhoneiros e peladeiros são os casos mais claros. Se um desses for escolhido, a validação precisa olhar o Google Play.
+
+### Veredito por candidato
+
+| # | Candidato | Antes | Depois | Veredito | O que mudou |
+|---|---|---|---|---|---|
+| 4 | Pelada e time amador | 16 | **16** | **sobreviveu** | O espaço é ralo. Chega+ (31.669 avaliações) é o único líder de gestão e está perdendo usuários por preço. Appito (2.569) não é atualizado desde 09/2025. Os outros são só sorteadores (Sorteio Fácil, 9.879) ou o Goleiro de Aluguel (11.179), que é outro produto. |
+| 1 | Quilometragem (EUA) | 18 | **17** | enfraquecido | O aumento de preço do MileIQ é confirmado pela própria empresa. Mas há alternativas fortes e baratas ou gratuitas: Stride (101.215 avaliações), Everlance (54.276), Driversnote (39.847), Hurdlr (21.191) e TripLog (que diz ter rastreamento grátis desde 2026; é afirmação dele mesmo). No Brasil, a busca por "controle de quilometragem" não achou nenhum app relevante. É mercado americano contra rivais bem financiados. |
+| 2 | Agenda de autônomo com lembrete | 16 | **15** | enfraquecido | Muitos concorrentes que não estavam nos dados: Trinks (48.640 avaliações), Tua Agenda (16.187), Beauty Date, Gendo, Salão 365, Belasis, Masters Pro e Agenda de Manicure. O custo do WhatsApp parece viável. Desde 07/2025 a cobrança é por mensagem, e desde 01/10/2026 a mensagem de utilidade é sempre cobrada; as fontes divergem no valor para o Brasil, de cerca de US$ 0,008 a R$ 0,05 por mensagem, a confirmar na tabela da Meta. Com 200 lembretes por mês, seriam cerca de R$ 10, repassáveis no preço. O que falta é saber se os líderes já mandam lembrete por WhatsApp (não verificado). |
+| 6 | Rotina do bebê | 16 | **15** | enfraquecido | Já existem vários apps de registro do bebê em português: Meu Bebê Diário da Amamentação (31.552 avaliações), Napper (18.847, sono), Bebê+ da Philips (10.784), Baby Tracker e Sprout. A lacuna "Huckleberry em português" é menor do que parecia. |
+| 9 | Devocional com foco | 16 | **15** | enfraquecido | O devocional comum está lotado: Bíblia da Life.Church (1,58 milhão de avaliações), Glorify (325 mil), Bible Path e outros. O ângulo de "ler antes de liberar os apps" é novo: o BibleScroll foi lançado em 02/2026, tem 956 avaliações no BR e já é #4 em faturamento. Bloqueio: as traduções mais usadas (NVI, ARA) exigem licença da Biblica e da SBB. A Screen Time API permite que o próprio usuário autorize o bloqueio desde o iOS 16, mas há relatos de rejeição na revisão da Apple (diretriz 2.5.1). E o BibleScroll pode lançar o português a qualquer momento. |
+| 7 | GLP-1 | 16 | **15** | enfraquecido (D confirmada) | A mudança é real: a patente da semaglutida caiu em 20/03/2026, há biossimilares em análise na Anvisa e nenhum aprovado até a última notícia encontrada. Mas a corrida já começou: além de Monju e OzemPro, a busca achou Shotsy, MeuGLP, Inject, GlipOne, MounjaPRO e Tirzepatide AI, quase todos lançados nos últimos 12 meses. |
+| 8 | Calorias com base brasileira | 16 | **15** | **derrubado** | Há apps de contar calorias por foto com IA de sobra (fatsecret 22.720 avaliações, BitePal 19.632, Foodvisor, Lifesum, Appediet, Arise, Welmi), além de MyFitnessPal e Yazio. A base TACO pode ser reproduzida com citação da fonte, então não é barreira para ninguém. Não sobra diferencial defensável. |
+| 3 | PDV com grade e Pix | 16 | **14** | enfraquecido | PagVendas, do PagSeguro (17.247 avaliações), é gratuito e já emite nota fiscal. My Loja Store tem 7.561. Concorrer com um app grátis de um grande banco, sem nota fiscal no MVP, é difícil. |
+| 5 | Registro de treino | 16 | **14** | **derrubado** | O Hevy é exatamente o produto imaginado (registro de treino, Apple Watch, em português): 27.490 avaliações no BR e 110.291 nos EUA, nota 5,0. Também Strong (108.577 EUA), Gym WP (24.950 BR), GymRats e Fitbod. A dor do MFIT é do app do personal, não do mercado. |
+| 10 | Rotas para caminhoneiro | 16 | **13** | **derrubado (no iOS)** | Os apps de GPS para caminhão no iPhone brasileiro são minúsculos (TomTom 491 avaliações, Sygic 372, BRASILSAT 566). A demanda, se existir, está no Android, fora dos nossos dados. O custo de rota para caminhão parece baixo: 5 mil requisições grátis por mês na HERE, depois cerca de US$ 2,75 por mil, segundo a tabela oficial (as fontes divergem). Só voltaria com dados do Google Play. |
+
+### Conclusão franca
+
+- **Pelada e time amador é o único dos 10 que saiu inteiro.** Antes de programar, falta medir quanto um organizador paga (o Chega+ cobra, e as reclamações são de preço) e quanto do público está no Android.
+- **Agenda de autônomo e devocional com foco** continuam vivos, mas só com um ângulo claro:
+  - agenda: lembrete por WhatsApp incluso, com preço justo;
+  - devocional: bloqueio de apps em português, com uma tradução licenciada ou em domínio público.
+- **Quilometragem** tem os melhores números de faturamento, mas eu não apostaria nela para um desenvolvedor sozinho: é mercado americano, rastreamento em segundo plano difícil e concorrentes com versões grátis.
+- **Derrubados:** registro de treino (Hevy), calorias (saturado de IA) e caminhoneiro no iPhone.
+- Como os 10 caíram para 13 a 16 pontos, os candidatos 11 a 17 (15 pontos, ainda não revisados) passam a competir de igual para igual. **Eles precisam da mesma varredura antes de escolher os 3 a 5 para aprofundar.**
+
+### Fontes da revisão (consultadas em 21/12/2026)
+
+- WhatsApp:
+  - [preços da plataforma, Meta](https://developers.facebook.com/docs/whatsapp/pricing);
+  - [tabela em US$ de jan/2026, Manychat](https://help.manychat.com/hc/en-us/articles/14281380243740);
+  - [estimativa em R$, Message Central](https://www.messagecentral.com/blog/whatsapp-business-api-pricing-brazil).
+- MileIQ:
+  - [aumento de preço, suporte do MileIQ](https://support.mileiq.com/hc/en-us/articles/48521755984788-Update-MileIQ-subscription-price-increase);
+  - [alternativas, segundo a TripLog](https://www.triplog.net/blog/mileiq-alternatives) (concorrente);
+  - [Everlance](https://www.everlance.com/alternatives/mileiq) (concorrente).
+- Semaglutida:
+  - [Agência Gov e Anvisa, pedidos de registro](https://agenciagov.ebc.com.br/noticias/202603/anvisa-divulga-atualizacao-sobre-pedidos-de-registro-de-semaglutida);
+  - [CNN Brasil, patente](https://www.cnnbrasil.com.br/saude/patente-do-ozempic-expira-hoje-preco-do-remedio-vai-cair/);
+  - [Olhar Digital, biossimilares](https://olhardigital.com.br/2026/03/20/medicina-e-saude/ozempic-sem-patente-brasil-aflito-por-genericos-novas-canetas-chegam-em-breve/).
+- Bloqueio de chamadas no iOS:
+  - [documentação do CallKit](https://developer.apple.com/documentation/callkit/identifying-and-blocking-calls.md);
+  - [fórum: limite de cerca de 2 milhões de números](https://developer.apple.com/forums/thread/769594).
+
+  Afeta o candidato 14: o iOS só bloqueia números um a um, sem prefixo.
+- Screen Time API:
+  - [Family Controls](https://developer.apple.com/documentation/familycontrols.md);
+  - [fórum sobre rejeições](https://developer.apple.com/forums/thread/716531).
+- Bíblia:
+  - [NVI não é domínio público, BibleGateway](https://biblegateway.com/versions/Nova-Versão-Internacional-NVI-PT-Bíblia);
+  - [SBB e ARA, fórum OpenLP](https://discuss.openlp.org/d/1747-almeida-revista-e-atualizada) (fonte de segunda mão).
+- [HERE, preços de rota para caminhão](https://developers.here.com/plans).
+- [Tabela TACO: reprodução permitida com citação (PDF da tabela via NESCON/UFMG)](https://www.nescon.medicina.ufmg.br/biblioteca/imagem/1549.pdf).
 
 ## Detalhe dos candidatos
 
@@ -363,7 +428,7 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
    - Call Directory do iOS (14);
    - dados de imóveis rurais (24);
    - Screen Time API (9).
-5. **Revisão adversária dos 10 primeiros** (passo 6): tentar derrubar cada um com concorrência escondida (apps fora dos rankings coletados), risco técnico, demanda fraca e distribuição.
+5. **Revisão adversária:** feita para os 10 primeiros em 21/12/2026 (seção acima). Falta para os candidatos 11 a 25, que agora empatam com os revisados.
 
 ## Fontes
 
