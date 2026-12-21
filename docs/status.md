@@ -4,7 +4,7 @@ Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos, e a revisão adversária dos 10 primeiros foi feita em 21/12/2026. Só "pelada e time amador" saiu inteiro; registro de treino, calorias e caminhoneiro foram derrubados. O próximo é revisar os candidatos 11 a 25 do mesmo jeito, antes de escolher de 3 a 5 para aprofundar.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos, e a revisão adversária dos 25 primeiros foi feita em 21/12/2026. Só "pelada e time amador" e "mapa rural" mantiveram a nota; oito foram derrubados. Há uma proposta de cinco finalistas em `docs/candidatos.md`, à espera da decisão do Henrique.**
 
 ## Onde estamos
 
@@ -133,7 +133,9 @@ Seguir o plano da versão ampla da spec:
 4. **(concluído em 21/12/2026)** Agrupamento das 443 combinações com Haiku 5.5, por US$ 0,64.
 5. **(concluído em 21/12/2026)** `docs/candidatos.md` com 43 candidatos das frentes A, B e C.
 6. **(em andamento)** Revisão adversária. Os 10 primeiros foram revisados em 21/12/2026 (`npm run review-search`, `reports/revisao-busca-2026-12-21.md` e uma seção em `docs/candidatos.md`). A busca na loja achou concorrentes grandes fora dos rankings, como Hevy, Trinks, PagVendas, Stride, apps de bebê em português e oito apps de GLP-1. Sobreviveu inteiro: pelada e time amador (16). Enfraquecidos: quilometragem (17, EUA), agenda de autônomo (15), devocional com foco (15), rotina do bebê (15), GLP-1 (15; a queda da patente em 20/03/2026 foi confirmada) e PDV (14). Derrubados: registro de treino, calorias e caminhoneiro no iOS. Achado geral: os dados são só da App Store, então públicos que usam mais Android parecem menores do que são (hipótese).
-   **Próximo:** a mesma revisão para os candidatos 11 a 25, depois a escolha de 3 a 5 para aprofundar, com medição de demanda (busca, Trends, Google Play) e a Frente D.
+   Os candidatos 11 a 25 foram revisados no mesmo dia (`npm run review-search -- --set 2`, `reports/revisao-busca-2026-12-21-grupo2.md`). Manteve a nota: mapa rural (14). Derrubados: finanças manual, meditação, bloqueio de telemarketing, plantas e indenizações. Os outros nove foram enfraquecidos.
+   **Finalistas propostos (não validados):** pelada, agenda de autônomo, devocional com foco, mapa rural e alfabetização.
+   **Próximo:** o Henrique confirma os finalistas; depois, medição de demanda (busca, Trends, Google Play) e a Frente D.
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
 
 ## Pendências com o Henrique

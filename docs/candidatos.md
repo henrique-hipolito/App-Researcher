@@ -36,7 +36,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 
 "Feito por gente" ou "IA só onde ajuda" pode ser ângulo de marketing.
 
-## Tabela resumida (ordenada pelo total)
+## Tabela resumida (na numeração original)
 
 | # | Candidato | Frentes | Mercado | E1 | E2 | C1 | C2 | C3 | C4 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -50,21 +50,21 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 8 | Contador de calorias simples com base brasileira | A, C | BR | sim | sim | 5 | 5 | 4 | 1 | **15** ✗ |
 | 9 | Devocional e leitura bíblica com foco (bloqueio de apps) | A, B | BR (EUA) | sim | risco | 5 | 4 | 4 | 2 | **15** ↓ |
 | 10 | Rotas e paradas para caminhoneiro | C | BR | sim | risco | 5 | 2 | 2 | 4 | **13** ✗ |
-| 11 | Finanças pessoais com lançamento manual e previsão de saldo | A | BR | sim | sim | 4 | 5 | 4 | 2 | **15** |
-| 12 | Escala de plantão para profissionais de saúde | A | BR | sim | sim | 5 | 3 | 4 | 3 | **15** |
-| 13 | Meditação e sono com narração brasileira | A, B, C | BR | sim | risco | 4 | 4 | 4 | 3 | **15** |
-| 14 | Bloqueio de telemarketing e golpe no iPhone | A, B, C | BR | sim | risco | 4 | 4 | 3 | 4 | **15** |
-| 15 | Cardápio semanal com preço real de mercado | B, C | EUA, BR | sim | risco | 4 | 4 | 4 | 3 | **15** |
-| 16 | Alfabetização infantil em português | C | BR | sim | risco | 4 | 4 | 3 | 4 | **15** |
-| 17 | Cuidado de plantas em português, com lembretes | B, C | BR | sim | sim | 4 | 4 | 4 | 3 | **15** |
-| 18 | Divisão de despesas com parcelas e Pix | A, B | BR | sim | sim | 3 | 4 | 3 | 4 | **14** |
-| 19 | Orçamento e recibo para prestador de serviço | A, C | BR | sim | sim | 3 | 4 | 4 | 3 | **14** |
-| 20 | Flashcards com repetição espaçada em português | A, B | BR | sim | sim | 5 | 3 | 3 | 3 | **14** |
-| 21 | Carteira de investimentos com renda fixa e IR simples | A | BR | sim | risco | 3 | 4 | 4 | 3 | **14** |
-| 22 | Localizador de indenizações que cobra só no sucesso | B | EUA | sim | risco | 2 | 4 | 4 | 4 | **14** |
-| 23 | Comunicação e agenda para pais separados | C (B) | BR | sim | sim | 4 | 3? | 3 | 4 | **14** |
-| 24 | Mapa rural com limites de imóveis (dados públicos) | C | BR | sim | risco | 3 | 3 | 4 | 4 | **14** |
-| 25 | Autocuidado com bichinho virtual em português | C | BR | sim | sim | 4 | 3 | 3 | 4 | **14** |
+| 11 | Finanças pessoais com lançamento manual e previsão de saldo | A | BR | sim | sim | 4 | 5 | 4 | 1 | **14** ✗ |
+| 12 | Escala de plantão para profissionais de saúde | A | BR | sim | sim | 5 | 3 | 4 | 2 | **14** ↓ |
+| 13 | Meditação e sono com narração brasileira | A, B, C | BR | sim | risco | 4 | 4 | 4 | 1 | **13** ✗ |
+| 14 | Bloqueio de telemarketing e golpe no iPhone | A, B, C | BR | sim | não | 4 | 4 | 3 | 3 | **14** ✗ |
+| 15 | Cardápio semanal com preço real de mercado | B, C | EUA, BR | sim | risco | 4 | 4 | 4 | 2 | **14** ↓ |
+| 16 | Alfabetização infantil em português | C | BR | sim | risco | 4 | 4 | 3 | 3 | **14** ↓ |
+| 17 | Cuidado de plantas em português, com lembretes | B, C | BR | sim | sim | 4 | 4 | 4 | 1 | **13** ✗ |
+| 18 | Divisão de despesas com parcelas e Pix | A, B | BR | sim | sim | 3 | 4 | 3 | 3 | **13** ↓ |
+| 19 | Orçamento e recibo para prestador de serviço | A, C | BR | sim | sim | 3 | 4 | 4 | 2 | **13** ↓ |
+| 20 | Flashcards com repetição espaçada em português | A, B | BR | sim | sim | 5 | 3 | 3 | 2 | **13** ↓ |
+| 21 | Carteira de investimentos com renda fixa e IR simples | A | BR | sim | risco | 3 | 4 | 4 | 2 | **13** ↓ |
+| 22 | Localizador de indenizações que cobra só no sucesso | B | EUA | sim | risco | 2 | 4 | 4 | 2 | **12** ✗ |
+| 23 | Comunicação e agenda para pais separados | C (B) | BR | sim | sim | 4 | 2 | 3 | 4 | **13** ↓ |
+| 24 | Mapa rural com limites de imóveis (dados públicos) | C | BR | sim | risco | 3 | 3 | 4 | 4 | **14** = |
+| 25 | Autocuidado com bichinho virtual em português | C | BR | sim | sim | 4 | 3 | 3 | 3 | **13** ↓ |
 | 26 | Registro de leituras (alternativa a Skoob e Cabeceira) | A, C | BR | sim | sim | 3 | 4 | 2 | 4 | **13** |
 | 27 | Cifras e repertório para músicos, sem anúncios | A | BR | sim | risco | 4 | 4 | 3 | 2 | **13** |
 | 28 | Alerta de preço honesto (sem spam, sem banco) | A, C | BR | sim | risco | 3 | 4 | 2 | 4 | **13** |
@@ -84,7 +84,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 42 | Aprender Libras | C | BR | sim | risco | 3 | 3 | 3 | 3 | **12** |
 | 43 | Planejador de viagem que importa reservas, em português | C | BR | sim | sim | 2 | 3 | 3 | 3 | **11** |
 
-Nas linhas 1 a 10, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Ver a seção "Revisão adversária". Os candidatos 11 a 43 ainda não foram revisados.
+Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Ver as duas seções de revisão. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados.
 
 ## Revisão adversária dos 10 primeiros (21/12/2026)
 
@@ -150,6 +150,58 @@ Os dados são só da App Store. Públicos que usam mais Android aparecem pequeno
   - [SBB e ARA, fórum OpenLP](https://discuss.openlp.org/d/1747-almeida-revista-e-atualizada) (fonte de segunda mão).
 - [HERE, preços de rota para caminhão](https://developers.here.com/plans).
 - [Tabela TACO: reprodução permitida com citação (PDF da tabela via NESCON/UFMG)](https://www.nescon.medicina.ufmg.br/biblioteca/imagem/1549.pdf).
+
+## Revisão adversária dos candidatos 11 a 25 (21/12/2026)
+
+Mesmo método: busca na loja (`npm run review-search -- --set 2`, detalhes em `reports/revisao-busca-2026-12-21-grupo2.md`) e pesquisa na web para os riscos principais. As avaliações citadas são da loja brasileira, salvo indicação. Nenhum concorrente foi instalado ou testado.
+
+| # | Candidato | Antes | Depois | Veredito | O que mudou |
+|---|---|---|---|---|---|
+| 24 | Mapa rural | 14 | **14** | **sobreviveu, com risco nos dados** | A busca só achou medidores de área: GPS Fields (32.045 avaliações, #9 em faturamento) e três pequenos. Nenhum mostra, pelo nome, limites de imóveis. Os dados existem: a base do CAR pode ser baixada, mas por município e com captcha, e é autodeclarada, com sobreposições. O Incra publica os imóveis certificados. Falta verificar os termos de uso e se o público usa iPhone. |
+| 16 | Alfabetização em português | 15 | **14** | enfraquecido, segue vivo | Há gigantes de jogos infantis (Bimi Boo 121.738, Lingokids 91.083, LogicLike 32.692). Os focados em ler são menores: Alfabeto ABC (5.125) e Aprenda a ler e escrever (1.088, sem atualização desde 10/2020). |
+| 12 | Escala de plantão | 15 | **14** | enfraquecido | Além do Plantãozinho (33.793, nota 4,9), há Pega Plantão (11.028, nota 4,9), Rosta, Shifter e Supershift. O público paga (Plantãozinho é #5 em faturamento), mas os líderes são bem avaliados e a lacuna é de detalhe. |
+| 15 | Cardápio com preço | 15 | **14** | enfraquecido | EUA lotado: ReciMe (355.506), AnyList (82.237), eMeals (52.863), Eat This Much (22.224). No Brasil os apps de cardápio são pequenos (445 e 270 avaliações): pode ser lacuna ou falta de demanda. O preço real de mercado segue sem fonte. |
+| 23 | Pais separados | 14 | **13** | enfraquecido | A lacuna é real: só apareceu o Os Nossos, com 68 avaliações desde 2020. Mas isso também sugere pouca procura. O Tribunal de Justiça do Paraná lançou um app gratuito, o Guarda no Celular. |
+| 25 | Autocuidado com bichinho | 14 | **13** | enfraquecido | Já há imitadores em português: Catzy (1.013) e TeddyCare (746), além de Dear Me (10.510, rotina). A página do Finch encontrada lista só inglês, sem data. |
+| 18 | Divisão de despesas | 14 | **13** | enfraquecido | O tricount (4.912, nota 4,9) é alternativa forte ao Splitwise (7.610). Parcelas e Pix são funções que qualquer um dos dois pode adicionar. |
+| 19 | Orçamento e recibo | 14 | **13** | enfraquecido | Muitos apps pequenos quase iguais. O Recibo de Pagamento tem 8.609 avaliações e só chega a #97 em faturamento, sinal de receita baixa. |
+| 20 | Flashcards | 14 | **13** | enfraquecido | Noji (9.088, só #92 em faturamento), AlgoApp (8.984), Brainscape (5.322) e Cogni (2.354) já oferecem flashcards com nota 4,8. |
+| 21 | Investimentos e IR | 14 | **13** | enfraquecido | A busca é dominada por bancos e corretoras, então ser encontrado sem anúncio é difícil. Os rivais diretos não ficaram bem mapeados. O risco de errar o IR continua. |
+| 11 | Finanças manual | 15 | **14** | **derrubado** | Além dos quatro líderes, há MoneyNote (22.395), Minhas Finanças (11.236), Gestor de Orçamento (7.960), Meu Orçamento, Despezzas e Fleur, com notas de 4,5 a 4,9. |
+| 14 | Bloqueio de telemarketing | 15 | **14** | **derrubado (risco técnico)** | O iOS só bloqueia números listados um a um, sem prefixo. E a Anatel revogou em 2025 a obrigação do prefixo 0303, que facilitaria a identificação. Há ainda Truecaller, Hiya, Sync.ME e outros. |
+| 13 | Meditação em português | 15 | **13** | **derrubado** | A premissa caiu: Meditopia (188.254), Zen (47.523), Atma, da Telefônica (36.817), e Lojong (25.236) já têm página em português e notas de 4,8 a 4,9. |
+| 17 | Cuidado de plantas | 15 | **13** | **derrubado** | A dona do PictureThis já tem o app de lembretes: Plant Parent (8.336, #30 em faturamento). Há ainda PlantIn (24.819) e PlantApp (12.389). |
+| 22 | Indenizações (EUA) | 14 | **12** | **derrubado** | Settlemate (76.302 nos EUA), PayMe (38.679) e Payout (11.990) cresceram em menos de 2 anos. E cobrar no sucesso exige saber quando o usuário recebeu, o que o app não vê. |
+
+### Proposta de finalistas (decisão do Henrique)
+
+Critério: lacuna que resistiu à busca, ângulo claro e trabalho possível para uma pessoa. Não é só a ordem dos pontos; a nota de lacuna continua sendo julgamento.
+
+1. **Pelada e time amador (16).** A melhor aposta até aqui. Dúvida: quanto o organizador paga e quanto do público está no Android.
+2. **Agenda de autônomo com lembrete por WhatsApp (15).** Público que já paga, mas mercado cheio. Dúvida: se os líderes já incluem o lembrete automático.
+3. **Devocional com foco (15).** Ângulo novo. Dúvidas: licença da tradução e aprovação da Apple.
+4. **Mapa rural (14).** Menos concorrência. Dúvidas: qualidade e uso permitido dos dados, e Android.
+5. **Alfabetização em português (14).** Dúvida: custo de produzir conteúdo bom.
+
+Ficam de fora, apesar da pontuação igual ou maior:
+- **quilometragem (17):** mercado americano com rivais grátis;
+- **GLP-1 (15):** corrida já cheia;
+- **bebê (15):** vários apps em português;
+- **plantão e cardápio (14):** o primeiro tem líderes sem dor grave; o segundo não tem fonte de preço.
+
+**Nenhum dos cinco está validado.** O próximo filtro é a demanda fora da loja: busca, Trends e Google Play.
+
+### Fontes desta revisão (consultadas em 21/12/2026, por resumo de busca; as páginas não foram lidas na íntegra)
+
+- CAR e Incra:
+  - [estudo do MapBiomas: download por município, com captcha](https://brasil.mapbiomas.org/wp-content/uploads/sites/4/2023/08/Categoria_Negocios_-_Luis_Henrique_Rosati_Rocha.pdf);
+  - [estudo da UFU sobre a base do CAR](https://seer.ufu.br/index.php/revistabrasileiracartografia/article/download/78527/42456/379090);
+  - [imóveis certificados, gov.br](https://www.gov.br/pt-br/servicos/obter-coordenadas-e-baixar-os-arquivos-dos-imoveis-ruras-certificados).
+- Prefixo 0303:
+  - [Teletime, 14/08/2025](https://teletime.com.br/14/08/2025/anatel-responde-criticas-fim-0303/);
+  - [Folha de Pernambuco](https://www.folhape.com.br/economia/anatel-justifica-fim-da-obrigatoriedade-do-uso-do-0303/431884/).
+- Pais separados: [IBDFAM, app do TJPR](https://ibdfam.org.br/noticias/tjpr-lanca-aplicativo-para-apoiar-os-cuidados-compartilhados-com-os-filhos).
+- Finch: [página na App Store da Suécia](https://apps.apple.com/se/app/id1528595748?l=sv).
 
 ## Detalhe dos candidatos
 
@@ -428,7 +480,7 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
    - Call Directory do iOS (14);
    - dados de imóveis rurais (24);
    - Screen Time API (9).
-5. **Revisão adversária:** feita para os 10 primeiros em 21/12/2026 (seção acima). Falta para os candidatos 11 a 25, que agora empatam com os revisados.
+5. **Revisão adversária:** feita para os 25 primeiros em 21/12/2026 (seções acima). Os candidatos 26 a 43 não foram revisados.
 
 ## Fontes
 
