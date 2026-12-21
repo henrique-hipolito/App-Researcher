@@ -4,7 +4,7 @@ Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) e 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) estão concluídos. O próximo é a consolidação entre apps, que leva a `docs/candidatos.md`.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos. O próximo é a revisão adversária dos 10 primeiros, junto com a Frente D e a medição de demanda fora da loja.**
 
 ## Onde estamos
 
@@ -21,7 +21,7 @@ A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada c
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
 | Frente D (ex-Frente 1) | Não iniciada. Há uma pista a verificar: mudança no processo da CNH. |
 | Agrupamento com modelo de linguagem | Script pronto em 20/12/2026 (`npm run group`, `src/group-reviews.js`), sem chamada paga ainda. Faz um resumo por app e país com Claude Haiku 5.5 pela Batch API e gera saída em JSON validado por esquema. Tem teto de gasto (`$env:MAX_USD`, padrão US$ 1): antes de cada lote, soma o gasto real com o pior caso do lote e para se passar do teto. A simulação (`-- --dry-run`) deu 443 combinações pendentes, custo provável de cerca de US$ 0,54 e pior caso de US$ 0,99, supondo 2,5 caracteres por token. Teste de 21/12/2026 (`-- --test`, 10 combinações): 10 ok, custo real de US$ 0,0152 (a previsão era US$ 0,0136), razão medida de 2,17 caracteres por token e cerca de 4 minutos na Batch API. Relatório em `reports/agrupamento-teste-2026-12-21.md`. Qualidade conferida: os exemplos citados batem com as avaliações reais (25 conferidos, inclusive temas inesperados como "iPhone Duo" no GameChanger), e as contagens ficam perto de uma busca por palavra-chave (Sua Música, anúncios: modelo 200, busca 203; App Dual, pedido de avaliação: 22 contra 18). Limites: as contagens são aproximadas, e apps com poucas avaliações geram temas de 1 ocorrência, que são ruído. Execução completa em 21/12/2026 (`$env:MAX_USD=2`): 443 de 443 ok, nenhuma recusa nem resposta cortada, 6 lotes, cerca de 10 minutos e custo real de US$ 0,64 (9,16 milhões de tokens de entrada e 0,74 milhão de saída; a maior saída foi de 3.182 tokens, abaixo do teto de 4.000). Relatório em `reports/agrupamento-2026-12-21.md`, com 22 categorias e 443 seções. Saíram 4.137 temas de reclamação, dos quais 776 têm contagem de até 2 (ruído a filtrar na consolidação). Os 17.674 exemplos citados existem todos no banco. |
-| Tabela de candidatos (`docs/candidatos.md`) | Não existe. Só há a pontuação de 3 candidatos em `reports/aprofundamento-motoristas-orcamento-2026-12-15.md`. |
+| Tabela de candidatos (`docs/candidatos.md`) | Primeira versão em 21/12/2026: 43 candidatos das frentes A, B e C, com E1, E2, C1 a C4, ângulo de distribuição, evidências e riscos. Saiu de `npm run consolidate` (`src/consolidate.js`, `reports/consolidacao-2026-12-21.md`), que cruza os agrupamentos com rankings e notas e descarta temas com contagem até 2. Os 10 primeiros, por total: quilometragem (18; B), agenda de autônomo com lembrete automático, PDV com grade e Pix, pelada e time amador, registro de treino offline, rotina do bebê, GLP-1, calorias com base brasileira, devocional com foco e rotas para caminhoneiro (16 cada). Tudo é hipótese: falta volume de busca, público, Frente D e protótipos dos riscos técnicos. |
 | Dashboard local | Não iniciado. |
 
 ## Relatórios existentes
@@ -131,9 +131,8 @@ Seguir o plano da versão ampla da spec:
 2. ~~Criar a seleção automática de apps por sinais.~~ Feito em 16/12/2026.
 3. ~~Coleta de avaliações no PC do Henrique, depois `npm run export` e push.~~ Feito em 20/12/2026.
 4. **(concluído em 21/12/2026)** Agrupamento das 443 combinações com Haiku 5.5, por US$ 0,64.
-   **Próximo:** consolidar os temas entre apps (descartando temas de contagem até 2) e montar `docs/candidatos.md` com 30 a 50 ideias, mostrando a frente de cada uma.
-5. Montar `docs/candidatos.md` com 30 a 50 ideias das frentes A, B, C e D.
-6. Revisão adversária, aprofundamento e validação barata dos melhores.
+5. **(concluído em 21/12/2026)** `docs/candidatos.md` com 43 candidatos das frentes A, B e C.
+6. **(próximo)** Revisão adversária dos 10 primeiros (concorrência fora dos rankings, risco técnico, demanda, distribuição), medição de demanda fora da loja (busca e Trends) e Frente D por pesquisa na web. Depois, aprofundamento e validação barata dos que sobrarem.
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
 
 ## Pendências com o Henrique

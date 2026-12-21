@@ -17,6 +17,7 @@
     "competitors": "node --disable-warning=ExperimentalWarning src/find-competitors.js",
     "reviews": "node --disable-warning=ExperimentalWarning src/collect-reviews.js",
     "group": "node --disable-warning=ExperimentalWarning src/group-reviews.js",
+    "consolidate": "node --disable-warning=ExperimentalWarning src/consolidate.js",
     "report:reviews": "node --disable-warning=ExperimentalWarning src/report-reviews.js",
     "export": "node --disable-warning=ExperimentalWarning src/export.js",
     "import": "node --disable-warning=ExperimentalWarning src/import.js"
