@@ -4,7 +4,7 @@ Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) e 3 (avaliações de 301 dos 303 apps) estão concluídos. O próximo é o passo 4, agrupar reclamações e pedidos, com Claude Haiku 5.5 (decidido em 20/12/2026). Falta a chave de API.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) e 3 (avaliações de 301 dos 303 apps) estão concluídos. O próximo é o passo 4, agrupar reclamações e pedidos, com Claude Haiku 5.5 (decidido em 20/12/2026). O teste com 10 apps rodou em 21/12/2026 e foi aprovado; falta a execução completa.**
 
 ## Onde estamos
 
@@ -20,7 +20,7 @@ A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada c
 | Frente A | Parcial: 5 temas escolhidos à mão, de 4 a 7 apps cada. Leitura completa só em orçamento. |
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
 | Frente D (ex-Frente 1) | Não iniciada. Há uma pista a verificar: mudança no processo da CNH. |
-| Agrupamento com modelo de linguagem | Script pronto em 20/12/2026 (`npm run group`, `src/group-reviews.js`), sem chamada paga ainda. Faz um resumo por app e país com Claude Haiku 5.5 pela Batch API e gera saída em JSON validado por esquema. Tem teto de gasto (`$env:MAX_USD`, padrão US$ 1): antes de cada lote, soma o gasto real com o pior caso do lote e para se passar do teto. A simulação (`-- --dry-run`) deu 443 combinações pendentes, custo provável de cerca de US$ 0,54 e pior caso de US$ 0,99, supondo 2,5 caracteres por token. O teste (`-- --test`, 10 apps) usa `count_tokens` para medir a razão real. Falta a chave de API. |
+| Agrupamento com modelo de linguagem | Script pronto em 20/12/2026 (`npm run group`, `src/group-reviews.js`), sem chamada paga ainda. Faz um resumo por app e país com Claude Haiku 5.5 pela Batch API e gera saída em JSON validado por esquema. Tem teto de gasto (`$env:MAX_USD`, padrão US$ 1): antes de cada lote, soma o gasto real com o pior caso do lote e para se passar do teto. A simulação (`-- --dry-run`) deu 443 combinações pendentes, custo provável de cerca de US$ 0,54 e pior caso de US$ 0,99, supondo 2,5 caracteres por token. Teste de 21/12/2026 (`-- --test`, 10 combinações): 10 ok, custo real de US$ 0,0152 (a previsão era US$ 0,0136), razão medida de 2,17 caracteres por token e cerca de 4 minutos na Batch API. Relatório em `reports/agrupamento-teste-2026-12-21.md`. Qualidade conferida: os exemplos citados batem com as avaliações reais (25 conferidos, inclusive temas inesperados como "iPhone Duo" no GameChanger), e as contagens ficam perto de uma busca por palavra-chave (Sua Música, anúncios: modelo 200, busca 203; App Dual, pedido de avaliação: 22 contra 18). Limites: as contagens são aproximadas, e apps com poucas avaliações geram temas de 1 ocorrência, que são ruído. Projeção para as 443 combinações, corrigida pelo teste: cerca de US$ 0,70, com pior caso de cerca de US$ 1,20, então a execução completa deve usar `$env:MAX_USD=2`. |
 | Tabela de candidatos (`docs/candidatos.md`) | Não existe. Só há a pontuação de 3 candidatos em `reports/aprofundamento-motoristas-orcamento-2026-12-15.md`. |
 | Dashboard local | Não iniciado. |
 
@@ -130,13 +130,13 @@ Seguir o plano da versão ampla da spec:
 1. ~~Ampliar `src/config.js` e rodar a coleta de rankings e detalhes.~~ Feito em 15/12/2026.
 2. ~~Criar a seleção automática de apps por sinais.~~ Feito em 16/12/2026.
 3. ~~Coleta de avaliações no PC do Henrique, depois `npm run export` e push.~~ Feito em 20/12/2026.
-4. **(próximo)** Modelo decidido (Haiku 5.5). Com a chave do Henrique, agrupar as reclamações e os pedidos.
+4. **(próximo)** Modelo decidido (Haiku 5.5) e teste aprovado em 21/12/2026. Falta rodar as 443 combinações: `$env:MAX_USD=2; npm run group`.
 5. Montar `docs/candidatos.md` com 30 a 50 ideias das frentes A, B, C e D.
 6. Revisão adversária, aprofundamento e validação barata dos melhores.
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
 
 ## Pendências com o Henrique
-- Chave de API para o agrupamento: o modelo já foi escolhido (Haiku 5.5, em 20/12/2026). Estimativa de 20/12/2026 (hipótese, preços da Batch API, com 50% de desconto, em USD): as avaliações dos selecionados somam 20,5 milhões de caracteres, cerca de 7,6 milhões de tokens. Resumo por app e país das avaliações de todas as notas: Haiku 5.5 cerca de US$ 0,60, Sonnet 5.5 cerca de US$ 11, Opus 5.5 cerca de US$ 23. Etiquetar cada avaliação custa o dobro. A consolidação final com Opus 5.5 fica em torno de US$ 5. Sugestão: Sonnet na primeira passada e Opus na consolidação, de US$ 20 a 30 com margem, depois de um teste de cerca de US$ 1 em 10 apps.
+- Agrupamento: chave de API pronta e teste feito em 21/12/2026. O modelo já foi escolhido (Haiku 5.5, em 20/12/2026). Estimativa de 20/12/2026 (hipótese, preços da Batch API, com 50% de desconto, em USD): as avaliações dos selecionados somam 20,5 milhões de caracteres, cerca de 7,6 milhões de tokens. Resumo por app e país das avaliações de todas as notas: Haiku 5.5 cerca de US$ 0,60, Sonnet 5.5 cerca de US$ 11, Opus 5.5 cerca de US$ 23. Etiquetar cada avaliação custa o dobro. A consolidação final com Opus 5.5 fica em torno de US$ 5. Sugestão: Sonnet na primeira passada e Opus na consolidação, de US$ 20 a 30 com margem, depois de um teste de cerca de US$ 1 em 10 apps.
 - `npm run export` não leva os rankings, só avaliações, temas e detalhes dos apps dos temas. Enquanto a análise for no PC dele, não atrapalha. Para analisar em outra máquina, é preciso coletar de novo ou ampliar a exportação.
 - `npm run report:reviews` ainda usa a lista antiga de temas. A coleta nova terminou; falta adaptar o relatório para `selected_apps`.
 - DIABLO Super Biker entrou pela busca de concorrentes, mas parece jogo. Conferir o filtro de jogos em `src/find-competitors.js`.
