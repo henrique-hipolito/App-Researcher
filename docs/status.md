@@ -136,7 +136,7 @@ Seguir o plano da versão ampla da spec:
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
 
 ## Pendências com o Henrique
-- Escolha do modelo de linguagem e da chave de API para o agrupamento.
+- Escolha do modelo de linguagem e da chave de API para o agrupamento. Estimativa de 20/12/2026 (hipótese, preços da Batch API, com 50% de desconto, em USD): as avaliações dos selecionados somam 20,5 milhões de caracteres, cerca de 7,6 milhões de tokens. Resumo por app e país das avaliações de todas as notas: Haiku 5.5 cerca de US$ 0,60, Sonnet 5.5 cerca de US$ 11, Opus 5.5 cerca de US$ 23. Etiquetar cada avaliação custa o dobro. A consolidação final com Opus 5.5 fica em torno de US$ 5. Sugestão: Sonnet na primeira passada e Opus na consolidação, de US$ 20 a 30 com margem, depois de um teste de cerca de US$ 1 em 10 apps.
 - `npm run export` não leva os rankings, só avaliações, temas e detalhes dos apps dos temas. Enquanto a análise for no PC dele, não atrapalha. Para analisar em outra máquina, é preciso coletar de novo ou ampliar a exportação.
 - `npm run report:reviews` ainda usa a lista antiga de temas. A coleta nova terminou; falta adaptar o relatório para `selected_apps`.
 - DIABLO Super Biker entrou pela busca de concorrentes, mas parece jogo. Conferir o filtro de jogos em `src/find-competitors.js`.
