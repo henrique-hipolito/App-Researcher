@@ -152,7 +152,7 @@ Substitui a ordem de execução anterior.
    - Depois: `npm run export`, push, e `npm run import` do outro lado.
 4. **Agrupamento das reclamações e dos pedidos com um modelo de linguagem,** por app, por tema e por país.
    - Saída estruturada: dor ou pedido, contagem, exemplos citados, país, apps afetados, e se é "faz trocar de app" ou "bug pontual".
-   - O modelo e a chave de API ainda estão em aberto: decidir com o Henrique quando chegar aqui.
+   - Modelo decidido em 20/12/2026: Claude Haiku 5.5, pela Batch API, com resumo por app e país. Custo estimado abaixo de US$ 1. Proteções de gasto: créditos pré-pagos sem recarga automática, limite mensal num workspace próprio no Console e teto em dólares no próprio script (`MAX_USD`). A chave fica numa variável de ambiente, nunca no Git.
 5. **Tabela de candidatos com 30 a 50 ideias** vindas das frentes A, B, C e D, cada uma marcada com a(s) frente(s) de origem e com as notas C1 a C4 e o ângulo de distribuição. Fica num arquivo vivo, `docs/candidatos.md`.
 6. **Revisão adversária** dos 10 melhores: uma passada que tenta derrubar cada ideia.
 7. **Aprofundamento dos 3 a 5 que sobrarem** (detalhamento abaixo) e **validação barata antes de programar**: volume de busca, teste de palavras-chave na loja, landing page, vídeos curtos e, quando houver risco técnico, um protótipo de 1 a 2 dias.

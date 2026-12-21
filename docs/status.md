@@ -4,7 +4,7 @@ Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) e 3 (avaliações de 301 dos 303 apps) estão concluídos. O próximo é o passo 4, agrupar reclamações e pedidos, que depende da escolha do modelo de linguagem e da chave.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) e 3 (avaliações de 301 dos 303 apps) estão concluídos. O próximo é o passo 4, agrupar reclamações e pedidos, com Claude Haiku 5.5 (decidido em 20/12/2026). Falta a chave de API.**
 
 ## Onde estamos
 
@@ -20,7 +20,7 @@ A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada c
 | Frente A | Parcial: 5 temas escolhidos à mão, de 4 a 7 apps cada. Leitura completa só em orçamento. |
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
 | Frente D (ex-Frente 1) | Não iniciada. Há uma pista a verificar: mudança no processo da CNH. |
-| Agrupamento com modelo de linguagem | Não iniciado. O modelo ainda não foi escolhido. |
+| Agrupamento com modelo de linguagem | Não iniciado. Modelo escolhido: Claude Haiku 5.5, pela Batch API. Falta a chave de API. |
 | Tabela de candidatos (`docs/candidatos.md`) | Não existe. Só há a pontuação de 3 candidatos em `reports/aprofundamento-motoristas-orcamento-2026-12-15.md`. |
 | Dashboard local | Não iniciado. |
 
@@ -130,13 +130,13 @@ Seguir o plano da versão ampla da spec:
 1. ~~Ampliar `src/config.js` e rodar a coleta de rankings e detalhes.~~ Feito em 15/12/2026.
 2. ~~Criar a seleção automática de apps por sinais.~~ Feito em 16/12/2026.
 3. ~~Coleta de avaliações no PC do Henrique, depois `npm run export` e push.~~ Feito em 20/12/2026.
-4. **(próximo)** Decidir com o Henrique o modelo de linguagem e a chave, e então agrupar as reclamações e os pedidos.
+4. **(próximo)** Modelo decidido (Haiku 5.5). Com a chave do Henrique, agrupar as reclamações e os pedidos.
 5. Montar `docs/candidatos.md` com 30 a 50 ideias das frentes A, B, C e D.
 6. Revisão adversária, aprofundamento e validação barata dos melhores.
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
 
 ## Pendências com o Henrique
-- Escolha do modelo de linguagem e da chave de API para o agrupamento. Estimativa de 20/12/2026 (hipótese, preços da Batch API, com 50% de desconto, em USD): as avaliações dos selecionados somam 20,5 milhões de caracteres, cerca de 7,6 milhões de tokens. Resumo por app e país das avaliações de todas as notas: Haiku 5.5 cerca de US$ 0,60, Sonnet 5.5 cerca de US$ 11, Opus 5.5 cerca de US$ 23. Etiquetar cada avaliação custa o dobro. A consolidação final com Opus 5.5 fica em torno de US$ 5. Sugestão: Sonnet na primeira passada e Opus na consolidação, de US$ 20 a 30 com margem, depois de um teste de cerca de US$ 1 em 10 apps.
+- Chave de API para o agrupamento: o modelo já foi escolhido (Haiku 5.5, em 20/12/2026). Estimativa de 20/12/2026 (hipótese, preços da Batch API, com 50% de desconto, em USD): as avaliações dos selecionados somam 20,5 milhões de caracteres, cerca de 7,6 milhões de tokens. Resumo por app e país das avaliações de todas as notas: Haiku 5.5 cerca de US$ 0,60, Sonnet 5.5 cerca de US$ 11, Opus 5.5 cerca de US$ 23. Etiquetar cada avaliação custa o dobro. A consolidação final com Opus 5.5 fica em torno de US$ 5. Sugestão: Sonnet na primeira passada e Opus na consolidação, de US$ 20 a 30 com margem, depois de um teste de cerca de US$ 1 em 10 apps.
 - `npm run export` não leva os rankings, só avaliações, temas e detalhes dos apps dos temas. Enquanto a análise for no PC dele, não atrapalha. Para analisar em outra máquina, é preciso coletar de novo ou ampliar a exportação.
 - `npm run report:reviews` ainda usa a lista antiga de temas. A coleta nova terminou; falta adaptar o relatório para `selected_apps`.
 - DIABLO Super Biker entrou pela busca de concorrentes, mas parece jogo. Conferir o filtro de jogos em `src/find-competitors.js`.
