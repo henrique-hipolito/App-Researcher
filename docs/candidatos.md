@@ -41,21 +41,21 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | # | Candidato | Frentes | Mercado | E1 | E2 | C1 | C2 | C3 | C4 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Registro de quilometragem barato e confiável | B (C?) | EUA (BR?) | sim | risco | 5 | 5 | 5 | 2 | **17** ↓ |
-| 2 | Agenda de autônomo com confirmação e lembrete automáticos | A | BR | sim | sim | 5 | 4 | 4 | 2 | **15** ↓ |
+| 2 | Agenda de autônomo com confirmação e lembrete automáticos | A | BR | sim | sim | 5 | 5 | 4 | 2 | **16** ↑ |
 | 3 | PDV e estoque para lojinha, com grade e Pix | A | BR | sim | risco | 5 | 4 | 3 | 2 | **14** ↓ |
-| 4 | Gestão de pelada e time amador | A, C | BR | sim | sim | 5 | 4 | 3 | 4 | **16** = |
+| 4 | Gestão de pelada e time amador | A, C | BR | sim | sim | 5 | 4 | 3 | 3 | **15** ↓ |
 | 5 | Registro de treino que não perde dados (offline + Apple Watch) | A | BR | sim | sim | 5 | 4 | 4 | 1 | **14** ✗ |
 | 6 | Rotina do bebê em português, com dois cuidadores | A, C | BR | sim | sim | 5 | 4 | 4 | 2 | **15** ↓ |
 | 7 | Acompanhamento de tratamento com GLP-1 | A, C, D | BR | sim | risco | 5 | 5 | 4 | 1 | **15** ↓ |
 | 8 | Contador de calorias simples com base brasileira | A, C | BR | sim | sim | 5 | 5 | 4 | 1 | **15** ✗ |
-| 9 | Devocional e leitura bíblica com foco (bloqueio de apps) | A, B | BR (EUA) | sim | risco | 5 | 4 | 4 | 2 | **15** ↓ |
+| 9 | Devocional e leitura bíblica com foco (bloqueio de apps) | A, B | BR (EUA) | sim | risco | 5 | 4 | 4 | 1 | **14** ✗ |
 | 10 | Rotas e paradas para caminhoneiro | C | BR | sim | risco | 5 | 2 | 2 | 4 | **13** ✗ |
 | 11 | Finanças pessoais com lançamento manual e previsão de saldo | A | BR | sim | sim | 4 | 5 | 4 | 1 | **14** ✗ |
 | 12 | Escala de plantão para profissionais de saúde | A | BR | sim | sim | 5 | 3 | 4 | 2 | **14** ↓ |
 | 13 | Meditação e sono com narração brasileira | A, B, C | BR | sim | risco | 4 | 4 | 4 | 1 | **13** ✗ |
 | 14 | Bloqueio de telemarketing e golpe no iPhone | A, B, C | BR | sim | não | 4 | 4 | 3 | 3 | **14** ✗ |
 | 15 | Cardápio semanal com preço real de mercado | B, C | EUA, BR | sim | risco | 4 | 4 | 4 | 2 | **14** ↓ |
-| 16 | Alfabetização infantil em português | C | BR | sim | risco | 4 | 4 | 3 | 3 | **14** ↓ |
+| 16 | Alfabetização infantil em português | C | BR | sim | risco | 4 | 4 | 2 | 3 | **13** ✗ |
 | 17 | Cuidado de plantas em português, com lembretes | B, C | BR | sim | sim | 4 | 4 | 4 | 1 | **13** ✗ |
 | 18 | Divisão de despesas com parcelas e Pix | A, B | BR | sim | sim | 3 | 4 | 3 | 3 | **13** ↓ |
 | 19 | Orçamento e recibo para prestador de serviço | A, C | BR | sim | sim | 3 | 4 | 4 | 2 | **13** ↓ |
@@ -63,7 +63,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 21 | Carteira de investimentos com renda fixa e IR simples | A | BR | sim | risco | 3 | 4 | 4 | 2 | **13** ↓ |
 | 22 | Localizador de indenizações que cobra só no sucesso | B | EUA | sim | risco | 2 | 4 | 4 | 2 | **12** ✗ |
 | 23 | Comunicação e agenda para pais separados | C (B) | BR | sim | sim | 4 | 2 | 3 | 4 | **13** ↓ |
-| 24 | Mapa rural com limites de imóveis (dados públicos) | C | BR | sim | risco | 3 | 3 | 4 | 4 | **14** = |
+| 24 | Mapa rural com limites de imóveis (dados públicos) | C | BR | sim | risco | 3 | 3 | 4 | 3 | **13** ↓ |
 | 25 | Autocuidado com bichinho virtual em português | C | BR | sim | sim | 4 | 3 | 3 | 3 | **13** ↓ |
 | 26 | Registro de leituras (alternativa a Skoob e Cabeceira) | A, C | BR | sim | sim | 3 | 4 | 2 | 4 | **13** |
 | 27 | Cifras e repertório para músicos, sem anúncios | A | BR | sim | risco | 4 | 4 | 3 | 2 | **13** |
@@ -84,7 +84,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 42 | Aprender Libras | C | BR | sim | risco | 3 | 3 | 3 | 3 | **12** |
 | 43 | Planejador de viagem que importa reservas, em português | C | BR | sim | sim | 2 | 3 | 3 | 3 | **11** |
 
-Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Ver as duas seções de revisão. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados.
+Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Os cinco finalistas (2, 4, 9, 16 e 24) já têm a nota da medição de demanda, que vale sobre a da revisão (↑ = subiu). Ver as seções de revisão e de demanda. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados.
 
 ## Revisão adversária dos 10 primeiros (21/12/2026)
 
@@ -202,6 +202,65 @@ Ficam de fora, apesar da pontuação igual ou maior:
   - [Folha de Pernambuco](https://www.folhape.com.br/economia/anatel-justifica-fim-da-obrigatoriedade-do-uso-do-0303/431884/).
 - Pais separados: [IBDFAM, app do TJPR](https://ibdfam.org.br/noticias/tjpr-lanca-aplicativo-para-apoiar-os-cuidados-compartilhados-com-os-filhos).
 - Finch: [página na App Store da Suécia](https://apps.apple.com/se/app/id1528595748?l=sv).
+
+## Demanda fora da App Store: os cinco finalistas (21/12/2026)
+
+Fontes: Google Play e sugestões de busca (`npm run demand`, dados em `reports/demanda-2026-12-21.md`), Google Trends (Brasil, 5 anos) e releitura das avaliações já coletadas. Os concorrentes não foram instalados.
+
+| # | Finalista | Antes | Depois | Veredito |
+|---|---|---|---|---|
+| 2 | Agenda de autônomo com lembrete automático | 15 | **16** | **subiu: a mais forte** |
+| 4 | Pelada e time amador | 16 | **15** | segue, com dúvida de receita |
+| 24 | Mapa rural | 14 | **13** | reserva |
+| 9 | Devocional com foco | 15 | **14** | **derrubado** |
+| 16 | Alfabetização em português | 14 | **13** | **derrubado** |
+
+### Agenda de autônomo: a dor está escrita pelos clientes da líder
+- **45 de 500 avaliações** do Minha Agenda no iPhone (09/2024 a 12/2026) pedem envio automático de lembrete, confirmação ou mensagem. Foram lidas uma a uma. Hoje o usuário precisa clicar cliente por cliente. Uma pessoa aceita pagar mais por isso, uma diz que está "quase migrando" e uma ficou um tempo sem renovar.
+- O app tem mais de 1 milhão de instalações no Android e cobra de R$ 22,90 a R$ 649,90 por item.
+- No Trends, "app de agendamento" subiu (5,5 → 8,7 entre o primeiro e o último ano); "agenda online" caiu (42 → 32), mas o termo mistura agenda escolar.
+- **Contra:** há dezenas de agendas. O Booksy (R$ 99,99 por mês) diz incluir disparo de mensagens. Um comparativo diz que a Trinks parte de R$ 55 por mês, com WhatsApp à parte. E o Minha Agenda pode lançar a função a qualquer momento.
+- **Ângulo:** agenda simples para quem trabalha sozinho, com lembrete automático incluso, abaixo do preço do Booksy.
+- **Falta provar:** o envio pelo WhatsApp oficial (de qual número sai a mensagem, aprovação da Meta, custo real) e se agendas pequenas já fazem isso.
+
+### Pelada: a dor é real, a receita é duvidosa
+- **34 de 500 avaliações** do Chega+ citam o preço de cerca de R$ 99 ou R$ 100, quase todas contra; a maioria é da época em que a cobrança começou (10/2023), mas ainda aparecem em 2026. Valores que os usuários sugerem: R$ 9,90, R$ 10 e R$ 30 por mês, ou R$ 120 por ano.
+- Chega+ tem mais de 500 mil instalações no Android. Mas há pelo menos dez organizadores de pelada com no máximo 10 mil. **Entrar é fácil; crescer, não.**
+- Busca baixa: "sorteio de times" cresceu (6 → 10), mas é cerca de um quinto de "agenda online". "Organizar pelada" não gera nenhuma sugestão no Google. O crescimento teria de vir do convite no grupo.
+- **Conta simples (hipótese):** a R$ 20 por mês, R$ 5 mil brutos exigem 250 grupos pagantes.
+
+### Mapa rural: reserva
+- Medir terreno tem procura enorme (quatro medidores com 5 milhões ou mais de instalações no mundo). Limites de imóveis é outra coisa, e não foi provada.
+- "Consulta car" subiu (23 → 40), mas pode misturar buscas sobre carro.
+- O governo já tem o app Meu Imóvel Rural, que mostra os limites do CAR e do SIGEF **dos imóveis do próprio usuário**. Sobraria ver os vizinhos, o que depende dos dados e das regras de uso.
+
+### Devocional com foco: derrubado
+- A premissa de ângulo novo caiu. O FaithLocked bloqueia os apps até a pessoa orar, tem página em português no Google Play e usa a Bíblia Livre. O Bible Break faz algo parecido, também com página em português. No iPhone há pelo menos seis do gênero; Ore+ e Bible Lock parecem ter português.
+- "Devocional" é o termo mais buscado dos cinco grupos, de longe, mas "app devocional" é quase zero e os gigantes são gratuitos.
+- Achado útil: a licença não era barreira. A Bíblia Livre é CC BY e pode ser usada com crédito.
+
+### Alfabetização: derrubada
+- É muito buscada ("aprender a ler" fica acima de "agenda online"), mas o público espera grátis. O EduEdu, de um instituto, é gratuito, completo, alinhado à BNCC, com mais de 1 milhão de instalações e nota 4,8.
+- O pago típico é barato e único: Silabando, com mais de 5 milhões de instalações, cobra R$ 27,99.
+- "Jogos de alfabetização" caiu (23 → 13).
+
+### Recomendação
+**Concentrar na agenda, com a pelada como segunda opção.** Antes de programar o produto:
+1. testar um envio automático pelo WhatsApp oficial e medir custo e aprovação;
+2. instalar de três a cinco agendas concorrentes e ver quem já envia sozinho, e por quanto;
+3. pôr no ar uma página simples com preço e medir cadastros de manicures, barbeiros e esteticistas.
+
+### Limites
+- O Trends dá interesse relativo, não volume, e os termos são ambíguos. As médias comparam os 12 primeiros e os 12 últimos meses.
+- Instalações são faixas acumuladas e, em apps estrangeiros, incluem outros países.
+- Quem escreve avaliação não representa toda a base.
+
+### Fontes (21/12/2026)
+- [Trends: comparação 1](https://trends.google.com/trends/explore?date=today%205-y&geo=BR&q=sorteio%20de%20times,agenda%20online,devocional,cadastro%20ambiental%20rural,jogos%20de%20alfabetiza%C3%A7%C3%A3o), [2](https://trends.google.com/trends/explore?date=today%205-y&geo=BR&q=agenda%20online,sorteio%20de%20times,medir%20terreno,app%20devocional,bloquear%20aplicativos) e [3](https://trends.google.com/trends/explore?date=today%205-y&geo=BR&q=agenda%20online,aprender%20a%20ler,jogos%20de%20alfabetiza%C3%A7%C3%A3o,app%20de%20agendamento,consulta%20car)
+- [Preços do Booksy](https://biz.booksy.com/pt-br/precos); [comparativo com a Trinks](https://hackceleration.com/pt/labs/melhor/agenda-online-para-salao-de-beleza) (terceiro)
+- [Meu Imóvel Rural](https://www.gov.br/pt-br/apps/meu-imovel-rural)
+- [FaithLocked no Google Play](https://play.google.com/store/apps/details?id=app.faithlocked.android&hl=pt_BR); [Bible Lock](https://apps.apple.com/app/id6754575475) e [Ore+](https://apps.apple.com/us/app/-/id6757608193) na App Store
+- [Licença da Bíblia Livre](https://ebible.org/porbr2018/copyright.htm)
 
 ## Detalhe dos candidatos
 
@@ -471,7 +530,7 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
 
 ## O que falta para ter confiança
 
-1. **Demanda fora da loja (C2).** Volume de busca e Google Trends para os termos de cada candidato, no Brasil e nos EUA. Hoje a nota de demanda vem só de ranking e avaliações.
+1. **Demanda fora da loja (C2).** Feita para os cinco finalistas em 21/12/2026; falta para os demais. Volume de busca e Google Trends para os termos de cada candidato, no Brasil e nos EUA. Hoje a nota de demanda vem só de ranking e avaliações.
 2. **Público estimado.** Nenhum foi medido.
 3. **Frente D.** Pesquisa na web das mudanças recentes (cerca de 20 mudanças, de 10 a 15 candidatos). Pode confirmar o 7 (GLP-1) e o 40 (CNH) e trazer candidatos novos.
 4. **Riscos técnicos com protótipo de 1 a 2 dias:**

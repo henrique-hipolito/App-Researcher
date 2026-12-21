@@ -19,6 +19,7 @@
     "group": "node --disable-warning=ExperimentalWarning src/group-reviews.js",
     "consolidate": "node --disable-warning=ExperimentalWarning src/consolidate.js",
     "review-search": "node --disable-warning=ExperimentalWarning src/review-search.js",
+    "demand": "node src/demand.js",
     "report:reviews": "node --disable-warning=ExperimentalWarning src/report-reviews.js",
     "export": "node --disable-warning=ExperimentalWarning src/export.js",
     "import": "node --disable-warning=ExperimentalWarning src/import.js"
