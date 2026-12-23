@@ -4,7 +4,7 @@ Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos, e a revisão adversária dos 25 primeiros foi feita em 21/12/2026. Só "pelada e time amador" e "mapa rural" mantiveram a nota; oito foram derrubados. A demanda dos cinco finalistas foi medida no mesmo dia: a agenda de autônomo com lembrete automático virou a mais forte (16), a pelada é a segunda (15), o mapa rural ficou de reserva, e devocional e alfabetização foram derrubados.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos, e a revisão adversária dos 25 primeiros foi feita em 21/12/2026. Só "pelada e time amador" e "mapa rural" mantiveram a nota; oito foram derrubados. A demanda dos cinco finalistas foi medida no mesmo dia: a agenda de autônomo com lembrete automático ficou na frente, mas a validação de 23/12/2026 a enfraqueceu (15), porque Gendo e InfinitePay já enviam sozinhos; a pelada tem 15, o mapa rural ficou de reserva, e devocional e alfabetização foram derrubados.**
 
 ## Onde estamos
 
@@ -136,7 +136,8 @@ Seguir o plano da versão ampla da spec:
    Os candidatos 11 a 25 foram revisados no mesmo dia (`npm run review-search -- --set 2`, `reports/revisao-busca-2026-12-21-grupo2.md`). Manteve a nota: mapa rural (14). Derrubados: finanças manual, meditação, bloqueio de telemarketing, plantas e indenizações. Os outros nove foram enfraquecidos.
    **Finalistas propostos (não validados):** pelada, agenda de autônomo, devocional com foco, mapa rural e alfabetização.
    O Henrique confirmou os cinco. Demanda medida em 21/12/2026 (`npm run demand`, `reports/demanda-2026-12-21.md` e seção em `docs/candidatos.md`). Achado principal: 45 de 500 avaliações do Minha Agenda pedem envio automático de mensagens.
-   **Próximo:** validar a agenda (teste do WhatsApp oficial, comparação prática dos concorrentes, página com preço). A Frente D segue pendente.
+   **Validação da agenda (23/12/2026):** seção em `docs/candidatos.md`. O Gendo já envia lembrete pelo WhatsApp do profissional no plano mais barato, e a InfinitePay envia de graça. Não programar ainda; há quatro testes baratos definidos, que dependem do Henrique (conversas, uso dos rivais, página com preço).
+   **Próximo:** Frente D por pesquisa na web, porque nenhum candidato passou com folga. As conversas com autônomas podem correr em paralelo.
 7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
 
 ## Pendências com o Henrique

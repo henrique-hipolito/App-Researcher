@@ -41,7 +41,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | # | Candidato | Frentes | Mercado | E1 | E2 | C1 | C2 | C3 | C4 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Registro de quilometragem barato e confiável | B (C?) | EUA (BR?) | sim | risco | 5 | 5 | 5 | 2 | **17** ↓ |
-| 2 | Agenda de autônomo com confirmação e lembrete automáticos | A | BR | sim | sim | 5 | 5 | 4 | 2 | **16** ↑ |
+| 2 | Agenda de autônomo com confirmação e lembrete automáticos | A | BR | sim | sim | 5 | 5 | 4 | 1 | **15** ↓ |
 | 3 | PDV e estoque para lojinha, com grade e Pix | A | BR | sim | risco | 5 | 4 | 3 | 2 | **14** ↓ |
 | 4 | Gestão de pelada e time amador | A, C | BR | sim | sim | 5 | 4 | 3 | 3 | **15** ↓ |
 | 5 | Registro de treino que não perde dados (offline + Apple Watch) | A | BR | sim | sim | 5 | 4 | 4 | 1 | **14** ✗ |
@@ -84,7 +84,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 42 | Aprender Libras | C | BR | sim | risco | 3 | 3 | 3 | 3 | **12** |
 | 43 | Planejador de viagem que importa reservas, em português | C | BR | sim | sim | 2 | 3 | 3 | 3 | **11** |
 
-Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Os cinco finalistas (2, 4, 9, 16 e 24) já têm a nota da medição de demanda, que vale sobre a da revisão (↑ = subiu). Ver as seções de revisão e de demanda. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados.
+Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Os cinco finalistas (2, 4, 9, 16 e 24) já têm a nota da medição de demanda, que vale sobre a da revisão (a agenda já com a da validação de 23/12/2026). Ver as seções de revisão, demanda e validação. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados.
 
 ## Revisão adversária dos 10 primeiros (21/12/2026)
 
@@ -245,7 +245,7 @@ Fontes: Google Play e sugestões de busca (`npm run demand`, dados em `reports/d
 - "Jogos de alfabetização" caiu (23 → 13).
 
 ### Recomendação
-**Concentrar na agenda, com a pelada como segunda opção.** Antes de programar o produto:
+*(Superada em parte pela validação de 23/12/2026, abaixo.)* **Concentrar na agenda, com a pelada como segunda opção.** Antes de programar o produto:
 1. testar um envio automático pelo WhatsApp oficial e medir custo e aprovação;
 2. instalar de três a cinco agendas concorrentes e ver quem já envia sozinho, e por quanto;
 3. pôr no ar uma página simples com preço e medir cadastros de manicures, barbeiros e esteticistas.
@@ -261,6 +261,50 @@ Fontes: Google Play e sugestões de busca (`npm run demand`, dados em `reports/d
 - [Meu Imóvel Rural](https://www.gov.br/pt-br/apps/meu-imovel-rural)
 - [FaithLocked no Google Play](https://play.google.com/store/apps/details?id=app.faithlocked.android&hl=pt_BR); [Bible Lock](https://apps.apple.com/app/id6754575475) e [Ore+](https://apps.apple.com/us/app/-/id6757608193) na App Store
 - [Licença da Bíblia Livre](https://ebible.org/porbr2018/copyright.htm)
+
+## Validação da agenda de autônomo (23/12/2026)
+
+**Veredito: enfraquecida, de 16 para 15. Não programar ainda.** A dor é real, mas a frase "ninguém resolve" é falsa: há quem envie lembrete sozinho, barato ou grátis. Nenhum app foi instalado; os dados vêm das páginas oficiais, das lojas e das avaliações.
+
+### Quem já envia lembrete sozinho
+
+| App | Automático? | Canal | Preço para 1 profissional | O que dizem as avaliações |
+|---|---|---|---|---|
+| **Gendo** (500 mil+ instalações) | **sim** | WhatsApp do próprio profissional e e-mail | Básico: de R$ 39,90 por R$ 29,94 por mês no anual, com cupom até 31/12/2026; 100 notificações por mês | falha no envio (01/2024 e 03/2026); franquia menor que a anunciada (06/2026); "tudo se paga" (06/2025) |
+| **InfinitePay** | **sim**, na véspera | não informado | **grátis** (ganha nos pagamentos) | não lidas |
+| **Tua Agenda** (100 mil+) | sim, com custo extra por canal | WhatsApp e SMS, segundo usuários | R$ 19,90 por mês, mais mensagens | "cobra caro por mensagens" (06/2026); mensagem cobrada e não entregue (11/2025) |
+| **Trinks** (500 mil+) | sim, como item adicional | WhatsApp, SMS, e-mail | R$ 76 ou R$ 110 na faixa de 1 a 2 (a página não deixou claro qual é anual); adicional sem preço | pouca menção |
+| **Booksy Biz** (1 mi+) | sim, sem taxa extra | não informado; usuários pedem WhatsApp até 05/2026 | R$ 99,99 por mês mais impostos | falta WhatsApp |
+| **SetTime** (10 mil+) | sim, no plano Pro | SMS e WhatsApp | a partir de R$ 104,99 por item (período não verificado) | sem avaliações no iPhone |
+| **Avec** | sim, por assistente de IA | WhatsApp | sob consulta | – |
+| **Minha Agenda** (1 mi+) | **não** | abre o WhatsApp, um cliente por vez | a partir de R$ 22,90 por item | 45 de 500 pedem o envio automático |
+| Agenda para Manicures, Beauty Agenda, Agenda Pro | **não** | um toque por cliente | a partir de R$ 9,90 a R$ 14,90 por item | – |
+
+**Leitura:** os simples e queridos não automatizam; os que automatizam cobram por mensagem ou têm queixas de entrega. Existe um meio-termo, mas é estreito. O Minha Agenda recebe esse pedido desde 2024 e não atendeu; o motivo é desconhecido, e pode ser custo ou dificuldade.
+
+### WhatsApp oficial: dá para fazer, com atrito
+- **Número:** o profissional pode manter o app WhatsApp Business e ligar o mesmo número à API (coexistência). A página lida não lista países, então falta confirmar o Brasil.
+- **Para o Henrique:** ser Tech Provider exige verificação da empresa na Meta e App Review com dois vídeos. Falta saber se é preciso CNPJ.
+- **Para o cliente:** conectar a conta e cadastrar um cartão na Meta. **É muito atrito para uma manicure.** Trabalhar por meio de um parceiro da Meta talvez evite o cartão; não verificado.
+- **Limite:** 250 pessoas diferentes por dia para conta nova. Sobra para uma autônoma, mas seria pouco se todos usassem um só número do app.
+- **Custo:** a página da Meta cita US$ 0,0068 por mensagem de utilidade no Brasil, num exemplo, não na tabela. São cerca de US$ 1,40 por 200 lembretes. A tabela em reais não foi obtida.
+- **Categoria:** lembrete sem promoção parece se encaixar em utilidade. É inferência; a página não cita agendamento.
+
+### O que ainda poderia salvar a ideia
+**Ângulo possível (hipótese):** lembrete que sai do número do aplicativo, sem o profissional configurar nada, com mensagens inclusas num preço fixo. Contra: o cliente recebe de um número desconhecido, um bloqueio afeta todos os usuários, e falta ver se a política da Meta permite.
+
+**Testes, do mais barato ao mais caro. Parar no primeiro que falhar:**
+1. **Conversar com 8 a 10 autônomas** que usam Minha Agenda ou caderno. Perguntar quanto perdem com faltas, se conhecem o Gendo e por que não usam. Seguir se pelo menos 5 já tentaram resolver e não ficaram satisfeitas.
+2. **Usar o Gendo e a InfinitePay por uma semana**, com clientes de teste: configuração, entrega e custo. Parar se um deles for simples e entregar bem.
+3. **Página com preço (R$ 29,90)** e botão de cadastro, com cerca de R$ 200 em anúncios. Seguir se 5% ou mais dos visitantes deixarem contato.
+4. **Só então**, protótipo do envio pela Meta.
+
+Os cortes (5 pessoas, 5%) são critérios escolhidos aqui, não padrões de mercado.
+
+### Fontes (23/12/2026)
+- [Planos do Gendo](https://www.gendo.app/br/planos) (um [comparativo](https://hackceleration.com/pt/labs/melhor/agenda-online-para-salao-de-beleza) cita R$ 49,98 e 50 notificações no plano mensal), [InfinitePay](https://www.infinitepay.io/agendamento-automatico), [Trinks](https://negocios.trinks.com/planos/), [Booksy](https://biz.booksy.com/pt-br/precos), [Avec](https://negocios.avec.app/funcionalidade/avec-ia), [Tua Agenda](https://apps.apple.com/br/app/id1450752252)
+- Meta: [preços](https://developers.facebook.com/docs/whatsapp/pricing), [coexistência](https://developers.facebook.com/docs/whatsapp/embedded-signup/custom-flows/onboarding-business-app-users/), [limites](https://developers.facebook.com/docs/whatsapp/messaging-limits), [Tech Provider](https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-tech-providers)
+- Avaliações do iPhone no Brasil, lidas do feed público da Apple em 23/12/2026
 
 ## Detalhe dos candidatos
 
