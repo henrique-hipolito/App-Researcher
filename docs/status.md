@@ -4,7 +4,7 @@ Atualizado em 23/12/2026. A spec, com as frentes A, B, C e D e o plano da versã
 
 ## Resumo em uma frase
 
-A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos, e a revisão adversária dos 25 primeiros foi feita em 21/12/2026. Só "pelada e time amador" e "mapa rural" mantiveram a nota; oito foram derrubados. A demanda dos cinco finalistas foi medida no mesmo dia: a agenda de autônomo com lembrete automático ficou na frente, mas a validação de 23/12/2026 a enfraqueceu (15), porque Gendo e InfinitePay já enviam sozinhos; a pelada tem 15, o mapa rural ficou de reserva, e devocional e alfabetização foram derrubados.**
+A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada como rasa. **A versão ampla começou: os passos 1 (rankings e detalhes de 22 categorias) e 2 (seleção automática, 303 apps) , 3 (avaliações de 301 dos 303 apps) , 4 (agrupamento das 443 combinações de app e país com Claude Haiku 5.5, por US$ 0,64) e 5 (primeira versão de `docs/candidatos.md`, com 43 candidatos) estão concluídos, e a revisão adversária dos 25 primeiros foi feita em 21/12/2026. Só "pelada e time amador" e "mapa rural" mantiveram a nota; oito foram derrubados. A demanda dos cinco finalistas foi medida no mesmo dia: a agenda de autônomo com lembrete automático ficou na frente, mas a validação de 23/12/2026 a enfraqueceu (15), porque Gendo e InfinitePay já enviam sozinhos; a pelada tem 15, o mapa rural ficou de reserva, e devocional e alfabetização foram derrubados. A Frente D foi feita em 23/12/2026: 24 mudanças e 15 candidatos (44 a 58), nenhum com folga. O sinal mais forte é o bloqueio de apostas no iPhone (15), que depende de um teste técnico.**
 
 ## Onde estamos
 
@@ -19,9 +19,9 @@ A primeira rodada foi estreita (5 categorias, 5 temas, 30 apps) e foi avaliada c
 | Frente C (ex-Frente 2) | Parcial: top 30 de faturamento nas 22 categorias (`reports/rankings-2026-12-16.md`, `reports/gaps-2026-12-16.md`). As listas grátis e pagos foram coletadas, mas ainda não analisadas. Falta a leitura de avaliações. |
 | Frente A | Parcial: 5 temas escolhidos à mão, de 4 a 7 apps cada. Leitura completa só em orçamento. |
 | Frente B | Praticamente não feita. As avaliações americanas foram coletadas só para comparar com as brasileiras, nunca lidas como oportunidade de lançar lá fora. |
-| Frente D (ex-Frente 1) | Não iniciada. Há uma pista a verificar: mudança no processo da CNH. |
+| Frente D (ex-Frente 1) | **Concluída em 23/12/2026** (`reports/frente-d-2026-12-23.md`): 24 mudanças e 15 candidatos com concorrentes já buscados nas duas lojas. Não medido: volume de busca. Pouco cobertos: ANS, MEC, INSS e tecnologias novas. |
 | Agrupamento com modelo de linguagem | Script pronto em 20/12/2026 (`npm run group`, `src/group-reviews.js`), sem chamada paga ainda. Faz um resumo por app e país com Claude Haiku 5.5 pela Batch API e gera saída em JSON validado por esquema. Tem teto de gasto (`$env:MAX_USD`, padrão US$ 1): antes de cada lote, soma o gasto real com o pior caso do lote e para se passar do teto. A simulação (`-- --dry-run`) deu 443 combinações pendentes, custo provável de cerca de US$ 0,54 e pior caso de US$ 0,99, supondo 2,5 caracteres por token. Teste de 21/12/2026 (`-- --test`, 10 combinações): 10 ok, custo real de US$ 0,0152 (a previsão era US$ 0,0136), razão medida de 2,17 caracteres por token e cerca de 4 minutos na Batch API. Relatório em `reports/agrupamento-teste-2026-12-21.md`. Qualidade conferida: os exemplos citados batem com as avaliações reais (25 conferidos, inclusive temas inesperados como "iPhone Duo" no GameChanger), e as contagens ficam perto de uma busca por palavra-chave (Sua Música, anúncios: modelo 200, busca 203; App Dual, pedido de avaliação: 22 contra 18). Limites: as contagens são aproximadas, e apps com poucas avaliações geram temas de 1 ocorrência, que são ruído. Execução completa em 21/12/2026 (`$env:MAX_USD=2`): 443 de 443 ok, nenhuma recusa nem resposta cortada, 6 lotes, cerca de 10 minutos e custo real de US$ 0,64 (9,16 milhões de tokens de entrada e 0,74 milhão de saída; a maior saída foi de 3.182 tokens, abaixo do teto de 4.000). Relatório em `reports/agrupamento-2026-12-21.md`, com 22 categorias e 443 seções. Saíram 4.137 temas de reclamação, dos quais 776 têm contagem de até 2 (ruído a filtrar na consolidação). Os 17.674 exemplos citados existem todos no banco. |
-| Tabela de candidatos (`docs/candidatos.md`) | Primeira versão em 21/12/2026: 43 candidatos das frentes A, B e C, com E1, E2, C1 a C4, ângulo de distribuição, evidências e riscos. Saiu de `npm run consolidate` (`src/consolidate.js`, `reports/consolidacao-2026-12-21.md`), que cruza os agrupamentos com rankings e notas e descarta temas com contagem até 2. Os 10 primeiros, por total: quilometragem (18; B), agenda de autônomo com lembrete automático, PDV com grade e Pix, pelada e time amador, registro de treino offline, rotina do bebê, GLP-1, calorias com base brasileira, devocional com foco e rotas para caminhoneiro (16 cada). Tudo é hipótese: falta volume de busca, público, Frente D e protótipos dos riscos técnicos. |
+| Tabela de candidatos (`docs/candidatos.md`) | Primeira versão em 21/12/2026: 43 candidatos das frentes A, B e C, com E1, E2, C1 a C4, ângulo de distribuição, evidências e riscos. Saiu de `npm run consolidate` (`src/consolidate.js`, `reports/consolidacao-2026-12-21.md`), que cruza os agrupamentos com rankings e notas e descarta temas com contagem até 2. Os 10 primeiros, por total: quilometragem (18; B), agenda de autônomo com lembrete automático, PDV com grade e Pix, pelada e time amador, registro de treino offline, rotina do bebê, GLP-1, calorias com base brasileira, devocional com foco e rotas para caminhoneiro (16 cada). Tudo é hipótese: falta volume de busca, público e protótipos dos riscos técnicos. |
 | Dashboard local | Não iniciado. |
 
 ## Relatórios existentes
@@ -30,6 +30,8 @@ Os anteriores a 16/12/2026 usam a numeração antiga das frentes.
 
 | Arquivo | Conteúdo |
 |---|---|
+| `reports/frente-d-2026-12-23.md` | **Frente D:** mudanças recentes, candidatos 44 a 58, armadilhas e fontes |
+| `reports/revisao-busca-2026-12-23-frente-d.md` e `reports/demanda-2026-12-23-frente-d.md` | **Frente D:** concorrentes na App Store e no Google Play, com sugestões de busca |
 | `reports/rankings-2026-12-09.md` | Top 30 de faturamento nos EUA × presença no Brasil, por categoria |
 | `reports/gaps-2026-12-09.md` | Parte A: situação no Brasil do top 30 americano (razão de avaliações EUA/BR). Parte B: líderes brasileiros. Parte C: populares no Brasil com nota baixa |
 | `reports/rankings-2026-12-16.md` | **Versão ampla:** top 30 de faturamento nos EUA × Brasil, 22 categorias |
@@ -123,17 +125,26 @@ Busca na loja brasileira por 46 necessidades atendidas por apps fortes nos EUA (
   - **um agrupamento de verdade** com modelo de linguagem;
   - **demanda e distribuição:** busca, palavras-chave na loja, validação barata.
 
-## Comece aqui: Frente D (próxima etapa)
+## Comece aqui: decidir o que validar
 
-Roteiro na spec, seção "Frente D: mudanças recentes" (janela, o que levantar em cada mudança, meta de cerca de 20 mudanças e de 10 a 15 candidatos pontuados). Entrega: relatório em `reports/` com fontes, candidatos novos em `docs/candidatos.md` a partir do número 44, este status atualizado, commit e push.
+As quatro frentes têm candidatos. Nenhum passou com folga, então o próximo passo é teste barato, não mais lista. Opções, da que o Claude faria primeiro para a última:
+1. **Bloqueio de apostas no iPhone (44):** protótipo de 1 a 2 dias. Bloquear no Safari, no Chrome e dentro do Instagram, sem derrubar banco e gov.br, com remoção difícil. Se não der, descartar. Exige Mac ou compilação na nuvem e conta de desenvolvedor da Apple (não verificado se o Henrique tem).
+2. **Ponto da empregada doméstica (45):** página com folha de ponto de 42 h grátis, preço visível e lista de espera.
+3. **Agenda de autônomo (2):** os quatro testes já definidos em `docs/candidatos.md`.
 
-Lições das etapas anteriores, para aplicar desde o início:
+Em paralelo, medir o volume de busca do 44 e do 45.
+
+Achados da Frente D que valem para tudo:
+- **Mudança recente não garante espaço vazio.** Em poucas semanas surgem vários apps, quase todos sem avaliações. A barreira é ser encontrado, não programar.
+- **Muita notícia de lei está desatualizada.** A "nota obrigatória do MEI em 2027" foi contornada pela Resolução CGSN 195/2026, e a CBS foi adiada para 01/03/2027 em 21/12/2026. Ler a norma ou a página oficial.
+
+Lições das etapas anteriores:
 - **Procurar concorrente antes de dar nota de lacuna (C4).** Quase todas as notas caíram quando a busca foi feita depois. Olhar App Store, Google Play e o que o governo ou os bancos já oferecem de graça.
-- **Olhar o Google Play sempre.** Só a App Store esconde concorrentes e público (havia dezenas de apps de pelada no Android). `src/demand.js` e `src/review-search.js` têm os termos no próprio arquivo; basta acrescentar os novos.
+- **Olhar o Google Play sempre.** Só a App Store esconde concorrentes e público (havia dezenas de apps de pelada no Android). `src/demand.js` e `src/review-search.js` têm os termos no próprio arquivo; basta acrescentar os novos (a Frente D usa `-- --set d`).
 - **"Ninguém faz" precisa de prova.** Conferir a página oficial de planos dos rivais. Na agenda, a líder não enviava lembrete sozinha, mas o Gendo e a InfinitePay enviavam.
 - **Contar pedidos lendo as avaliações,** não só por palavra-chave.
 - **Google Trends** abre no navegador, mas pode responder 429; tentar de novo depois. Os termos são ambíguos.
-- GLP-1 (candidato 7) já foi revisado: a mudança é real, mas a corrida está cheia. CNH (candidato 40) ainda não foi revisado.
+- GLP-1 (candidato 7) já foi revisado: a mudança é real, mas a corrida está cheia. CNH (candidato 40): mudança confirmada, líderes fortes e curso oficial grátis; segue em 13.
 
 ## Próximos passos
 
@@ -149,8 +160,8 @@ Seguir o plano da versão ampla da spec:
    **Finalistas propostos (não validados):** pelada, agenda de autônomo, devocional com foco, mapa rural e alfabetização.
    O Henrique confirmou os cinco. Demanda medida em 21/12/2026 (`npm run demand`, `reports/demanda-2026-12-21.md` e seção em `docs/candidatos.md`). Achado principal: 45 de 500 avaliações do Minha Agenda pedem envio automático de mensagens.
    **Validação da agenda (23/12/2026):** seção em `docs/candidatos.md`. O Gendo já envia lembrete pelo WhatsApp do profissional no plano mais barato, e a InfinitePay envia de graça. Não programar ainda; há quatro testes baratos definidos, que dependem do Henrique (conversas, uso dos rivais, página com preço).
-   **Próximo:** Frente D por pesquisa na web, porque nenhum candidato passou com folga. As conversas com autônomas podem correr em paralelo.
-7. Frente D por pesquisa na web, em paralelo. Pistas: mudança na CNH, GLP-1.
+   **Próximo:** ver "Comece aqui". As conversas com autônomas podem correr em paralelo.
+7. **(concluído em 23/12/2026)** Frente D por pesquisa na web.
 
 ## Pendências com o Henrique
 - Agrupamento: concluído em 21/12/2026 (US$ 0,64). Registro da estimativa anterior: o modelo já foi escolhido (Haiku 5.5, em 20/12/2026). Estimativa de 20/12/2026 (hipótese, preços da Batch API, com 50% de desconto, em USD): as avaliações dos selecionados somam 20,5 milhões de caracteres, cerca de 7,6 milhões de tokens. Resumo por app e país das avaliações de todas as notas: Haiku 5.5 cerca de US$ 0,60, Sonnet 5.5 cerca de US$ 11, Opus 5.5 cerca de US$ 23. Etiquetar cada avaliação custa o dobro. A consolidação final com Opus 5.5 fica em torno de US$ 5. Sugestão: Sonnet na primeira passada e Opus na consolidação, de US$ 20 a 30 com margem, depois de um teste de cerca de US$ 1 em 10 apps.

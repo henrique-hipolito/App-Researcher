@@ -3,6 +3,7 @@
 // Gera reports/revisao-busca-AAAA-MM-DD.md.
 // Uso: npm run review-search             (candidatos 1 a 10)
 //      npm run review-search -- --set 2  (candidatos 11 a 25)
+//      npm run review-search -- --set d  (Frente D, candidatos em avaliação)
 // Search API: cerca de 20 chamadas por minuto; o intervalo padrão é 3,5 s.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { getJson, parseLookupResult, searchUrl } from './apple.js';
@@ -42,8 +43,32 @@ const SET2 = {
   '24. Mapa rural': { br: ['car imóvel rural', 'mapa fazenda limites', 'medir área terreno'] },
   '25. Autocuidado com bichinho': { br: ['bichinho virtual autocuidado', 'autocuidado', 'diário de humor'] },
 };
+// Frente D (mudanças recentes): termos do público, antes de dar nota de lacuna.
+const SETD = {
+  'Casa com empregada: jornada e ponto': { br: ['empregada doméstica', 'folha de ponto doméstica', 'esocial doméstico'] },
+  'Instrutor de trânsito autônomo': { br: ['instrutor de trânsito', 'instrutor autônomo cnh', 'aulas de direção'] },
+  'Aluno da CNH: treino prático e prova': { br: ['simulado detran', 'aula prática direção', 'aprender a dirigir'] },
+  'Carro elétrico: recargas e custo': { br: ['carro elétrico recarga', 'custo recarga carro elétrico', 'eletroposto'], us: ['ev charging log', 'ev charging cost tracker'] },
+  'Trabalhador: horas, folgas e extras': { br: ['controle de horas trabalhadas', 'calcular hora extra', 'banco de horas', 'escala de trabalho'] },
+  'Pedágio free flow': { br: ['free flow', 'pedágio eletrônico', 'pagar pedágio placa'] },
+  'MEI: receita, teto e declaração': { br: ['mei', 'controle mei faturamento', 'das mei'] },
+  'Locador pessoa física': { br: ['controle de aluguel', 'gestão de aluguéis', 'recibo de aluguel'] },
+  'Parar de apostar': { br: ['parar de apostar', 'bloquear apostas', 'vício em apostas'], us: ['quit gambling', 'gambling blocker'] },
+  'Reino Unido: imposto trimestral (MTD)': { gb: ['making tax digital', 'mtd income tax', 'self employed tax app'] },
+  'EUA: 80 horas do Medicaid e SNAP': { us: ['medicaid work requirement', 'volunteer hours tracker', 'community service hours log'] },
+  'EUA: horas extras e gorjetas': { us: ['overtime tracker', 'tip tracker', 'no tax on tips'] },
+  'Depois da caneta: manter peso e músculo': { br: ['manter peso', 'proteína diária', 'massa muscular caneta'], us: ['glp-1 maintenance', 'protein tracker glp-1'] },
+  'Schengen 90/180': { us: ['schengen calculator', '90/180 days'], gb: ['schengen calculator', '90 180 rule'] },
+  'Corredor iniciante e calendário de provas': { br: ['corrida de rua calendário', 'provas de corrida', 'treino de corrida iniciante'] },
+  'Sair das dívidas': { br: ['sair das dívidas', 'quitar dívidas', 'controle de dívidas empréstimo'] },
+  'Produtor rural: notas e livro-caixa': { br: ['nota fiscal produtor rural', 'livro caixa produtor rural', 'gestão rural'] },
+  'Família e telas': { br: ['controle parental', 'tempo de tela filhos', 'mesada tarefas filhos'] },
+  'Pai de primeira viagem': { br: ['pai de primeira viagem', 'gravidez para pais', 'app para o pai'] },
+};
 const set = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : '1';
-const CANDIDATES = set === '2' ? SET2 : SET1;
+const CANDIDATES = { 1: SET1, 2: SET2, d: SETD }[set];
+if (!CANDIDATES) throw new Error(`Conjunto desconhecido: ${set}`);
+const LABEL = { 1: 'os 10 primeiros', 2: 'os candidatos 11 a 25', d: 'as ideias da Frente D, antes de entrarem em' }[set];
 
 const db = openDb();
 const known = new Set(db.prepare('SELECT app_id FROM selected_apps').all().map((r) => r.app_id));
@@ -53,7 +78,7 @@ const fmt = (n) => (n == null ? '–' : Number(n).toLocaleString('pt-BR'));
 const today = new Date().toISOString().slice(0, 10);
 
 const out = [`# Revisão adversária: busca de concorrentes na loja, grupo ${set} (${today})`, ''];
-out.push(`Busca na Search API da Apple pelos termos que o público usaria, para ${set === '2' ? 'os candidatos 11 a 25' : 'os 10 primeiros'} de \`docs/candidatos.md\`. Lista os apps com ${MIN_RATINGS} ou mais avaliações, do maior para o menor. Marcas: **novo** = não estava nos 303 apps selecionados; (r) = aparece em algum ranking coletado. Datas: lançamento / última versão.`, '');
+out.push(`Busca na Search API da Apple pelos termos que o público usaria, para ${LABEL}${set === 'd' ? '' : ' de'} \`docs/candidatos.md\`. Lista os apps com ${MIN_RATINGS} ou mais avaliações, do maior para o menor. Marcas: **novo** = não estava nos 303 apps selecionados; (r) = aparece em algum ranking coletado. Datas: lançamento / última versão.`, '');
 
 for (const [cand, byCountry] of Object.entries(CANDIDATES)) {
   out.push(`## ${cand}`, '');
@@ -78,7 +103,7 @@ for (const [cand, byCountry] of Object.entries(CANDIDATES)) {
     for (const a of list) {
       const flag = known.has(a.appId) ? '' : ' **novo**';
       const r = inRankings.has(a.appId) ? ' (r)' : '';
-      out.push(`| ${a.name}${flag}${r} | ${a.artist ?? ''} | ${fmt(a.ratingCount)} | ${a.avgRating?.toFixed(1) ?? '–'} | ${a.formattedPrice ?? ''} | ${a.releaseDate?.slice(0, 7) ?? ''} / ${a.versionDate?.slice(0, 7) ?? ''} | ${a.terms.slice(0, 2).join('; ')} |`);
+      out.push(`| ${a.name.replace(/\|/g, '/')}${flag}${r} | ${a.artist ?? ''} | ${fmt(a.ratingCount)} | ${a.avgRating?.toFixed(1) ?? '–'} | ${a.formattedPrice ?? ''} | ${a.releaseDate?.slice(0, 7) ?? ''} / ${a.versionDate?.slice(0, 7) ?? ''} | ${a.terms.slice(0, 2).join('; ')} |`);
     }
     out.push('');
     console.log(`${cand} ${country}: ${apps.size} apps`);
@@ -86,6 +111,6 @@ for (const [cand, byCountry] of Object.entries(CANDIDATES)) {
 }
 
 mkdirSync('reports', { recursive: true });
-const file = `reports/revisao-busca-${today}${set === '2' ? '-grupo2' : ''}.md`;
+const file = `reports/revisao-busca-${today}${{ 1: '', 2: '-grupo2', d: '-frente-d' }[set]}.md`;
 writeFileSync(file, out.join('\n'));
 console.log(`Relatório: ${file}`);

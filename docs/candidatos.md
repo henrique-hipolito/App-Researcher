@@ -1,7 +1,7 @@
 # Candidatos a app
 
 > Arquivo vivo (passo 5 do plano da versão ampla). Primeira versão em 21/12/2026, a partir de `reports/consolidacao-2026-12-21.md`: 443 agrupamentos de avaliações (Claude Haiku 5.5) de 301 apps, rankings de 22 categorias nos EUA e no Brasil e detalhes das lojas.
-> **Tudo aqui é hipótese** até a revisão adversária (passo 6) e a validação barata (passo 7). A Frente D (mudanças recentes, por pesquisa na web) ainda não foi feita. Os poucos candidatos marcados com "D?" são suspeitas, não mudanças confirmadas.
+> **Tudo aqui é hipótese** até a revisão adversária (passo 6) e a validação barata (passo 7). A Frente D (mudanças recentes) foi feita em 23/12/2026 e trouxe os candidatos 44 a 58; ver [`reports/frente-d-2026-12-23.md`](../reports/frente-d-2026-12-23.md).
 
 ## Como ler
 
@@ -79,12 +79,27 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 37 | Pesca: previsão e registro de capturas sem paywall agressivo | B, C | EUA, BR | sim | sim | 3 | 3 | 3 | 4 | **13** |
 | 38 | Monitor de ronco que distingue ronco de ruído | B | EUA, BR | sim | risco | 3 | 3 | 4 | 3 | **13** |
 | 39 | Corretor de texto em português (teclado) | C | BR | sim | risco | 4 | 3 | 3 | 3 | **13** |
-| 40 | Simulado da prova de habilitação, honesto | A, C, D? | BR | sim | sim | 3 | 4 | 3 | 3 | **13** |
+| 40 | Simulado da prova de habilitação, honesto | A, C, D | BR | sim | sim | 3 | 5 | 3 | 2 | **13** |
 | 41 | Teleprompter que salva o vídeo sem pegadinha | A | BR | sim | sim | 3 | 3 | 3 | 3 | **12** |
 | 42 | Aprender Libras | C | BR | sim | risco | 3 | 3 | 3 | 3 | **12** |
 | 43 | Planejador de viagem que importa reservas, em português | C | BR | sim | sim | 2 | 3 | 3 | 3 | **11** |
+| 44 | Bloqueio de apostas que funciona no iPhone | D | BR | sim | risco | 4 | 5 | 3 | 3 | **15** |
+| 45 | Ponto e jornada da empregada doméstica | D | BR | sim | sim | 5 | 3 | 4 | 2 | **14** |
+| 46 | Horas, folgas e extras do trabalhador (42 h) | D | BR | sim | sim | 5 | 5 | 3 | 1 | **14** |
+| 47 | Gestão para instrutor de trânsito autônomo | D | BR | sim | sim | 5 | 2 | 3 | 2 | **12** |
+| 48 | Treino para a prova prática da CNH | D | BR | sim | sim | 2 | 4 | 3 | 3 | **12** |
+| 49 | Diário de recarga do carro elétrico | D | BR | sim | sim | 4 | 2 | 2 | 3 | **11** |
+| 50 | Aluguéis do locador pessoa física | D | BR | sim | sim | 3 | 3 | 3 | 3 | **12** |
+| 51 | Aviso de pedágio free flow | D | BR | sim | não | 3 | 5 | 1 | 1 | **10** |
+| 52 | Imposto trimestral para autônomo e locador | D | Reino Unido | sim | risco | 5 | 5 | 4 | 1 | **15** |
+| 53 | Comprovante das 80 horas do Medicaid | D | EUA | sim | sim | 5 | 3 | 1 | 2 | **11** |
+| 54 | Depois da caneta: manter peso e músculo | D | BR | sim | risco | 4 | 4 | 3 | 2 | **13** |
+| 55 | Contador de 90/180 dias na Europa | D | Global | sim | sim | 2 | 3 | 3 | 2 | **10** |
+| 56 | Calendário de provas e treino para iniciante | D | BR | sim | risco | 2 | 4 | 2 | 3 | **11** |
+| 57 | Receita e teto do MEI | D | BR | sim | sim | 4 | 5 | 2 | 1 | **12** |
+| 58 | Gorjetas e horas extras | D | EUA | sim | sim | 5 | 4 | 3 | 1 | **13** |
 
-Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Os cinco finalistas (2, 4, 9, 16 e 24) já têm a nota da medição de demanda, que vale sobre a da revisão (a agenda já com a da validação de 23/12/2026). Ver as seções de revisão, demanda e validação. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados.
+Nas linhas 1 a 25, as notas já são as da revisão adversária de 21/12/2026: ↓ = enfraquecido, = = sobreviveu, ✗ = derrubado. Os cinco finalistas (2, 4, 9, 16 e 24) já têm a nota da medição de demanda, que vale sobre a da revisão (a agenda já com a da validação de 23/12/2026). Ver as seções de revisão, demanda e validação. A numeração é a original, então a tabela não está mais em ordem de pontos. Os candidatos 26 a 43 não foram revisados. Os 44 a 58 (Frente D) já nasceram com busca de concorrentes nas duas lojas, mas ainda não passaram pela revisão adversária completa.
 
 ## Revisão adversária dos 10 primeiros (21/12/2026)
 
@@ -384,7 +399,7 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
   - Uso por fase: o cliente sai quando a criança cresce, o que pede aquisição contínua.
   - Conteúdo de sono infantil esbarra em orientação de saúde.
 
-### 7. Acompanhamento de tratamento com GLP-1 (A, C, D?)
+### 7. Acompanhamento de tratamento com GLP-1 (A, C, D)
 - **Problema:** quem usa Ozempic, Mounjaro e similares registra doses, aplicações, peso e sintomas toda semana.
 - **Evidências:**
   - Monju: faturamento #7 em Saúde e fitness, 29.560 avaliações em 7 meses.
@@ -395,7 +410,7 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
 - **Riscos:**
   - Já há dois brasileiros crescendo rápido (C4 baixo).
   - Calculadora de dose é orientação médica, com risco regulatório e ético.
-  - A mudança que gerou a rotina (aprovações, preços, genéricos) precisa ser confirmada com fonte na Frente D.
+  - Mudança confirmada na Frente D (23/12/2026): a Anvisa aprovou dois genéricos de semaglutida em agosto de 2026. Preço e chegada às farmácias não foram confirmados.
 
 ### 8. Contador de calorias simples com base brasileira (A, C)
 - **Problema:** registrar o que se come de forma rápida, com alimentos e porções brasileiras.
@@ -556,10 +571,32 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
 | 37 | Pesca | Fishbrain #7 EUA: "Pro caro" 40, capturas pagas 35; BR quase sem oferta | Conteúdo local de pesca no Brasil |
 | 38 | Ronco | SnoreLab #4 EUA, #13 BR: "detecta qualquer ruído como ronco" 20/500 | Qualidade da detecção de áudio |
 | 39 | Corretor em português | Grammarly: BR pede português 22/172 | Teclados com IA e o próprio iOS competem |
-| 40 | Simulado de habilitação | Simulado Detran #20 BR (paywall para ver o resultado); DMV #17 e Zutobi #20 EUA | Mudanças nas regras da CNH (Frente D, a confirmar) |
+| 40 | Simulado de habilitação | Simulado Detran #20 BR (paywall para ver o resultado); DMV #17 e Zutobi #20 EUA | Mudança confirmada (Res. Contran 1.020/2025), mas o curso teórico oficial é grátis e os líderes são fortes |
 | 41 | Teleprompter honesto | Teleprompter VILO #18 BR: pagar para salvar o vídeo 38/310 | Nicho pequeno |
 | 42 | Libras | Lingvano #28 EUA; Hand Talk com falhas; LibrasLab com 4.941 avaliações | Conteúdo especializado e disposição a pagar |
 | 43 | Viagem em português | TripIt #17 EUA: BR pede português 14/315 | Uso esporádico (C1 baixo) |
+
+### 44 a 58 (Frente D, 23/12/2026)
+
+Mudanças, fontes, concorrentes e riscos de cada um em [`reports/frente-d-2026-12-23.md`](../reports/frente-d-2026-12-23.md).
+
+| # | Ângulo de distribuição | Concorrentes principais | O que derruba |
+|---|---|---|---|
+| 44 | "Bloquear bets no celular", relatos em vídeo, familiares | Bet Block, Gamban, BetBlocker (grátis) | O iPhone pode não permitir bloqueio completo |
+| 45 | Modelo de folha de ponto de 42 h no Google | eSocial Doméstico (oficial), Doméstica App, Já Tô Aqui | Nicho pequeno, suporte pesado, onda de apps novos |
+| 46 | Calculadora de hora extra com 42 h | Ponto Fácil, Punch in | Rivais bons e baratos |
+| 47 | Grupos de instrutores, busca | Conduzir, AgendaInstrutor, Rumo (grátis) | Número de instrutores desconhecido |
+| 48 | "Baliza prova detran" | YouTube, apps pequenos | Uso de poucas semanas |
+| 49 | Grupos de donos de elétricos | My EV (grátis), apps de recarga | Ninguém parece procurar |
+| 50 | "Recibo de aluguel" | Dez ou mais apps sem avaliações, planilhas | A reforma não atinge o pequeno locador |
+| 51 | "Consultar free flow placa" | CNH do Brasil, Pedágio Digital, Sem Parar | Sem acesso aos dados; oficial é grátis |
+| 52 | "Free MTD software" | Sage (grátis), QuickBooks, FreeAgent | Integração com o HMRC e rivais grátis |
+| 53 | "Medicaid 80 hours" | Log80 e my80hours (grátis) | Público de baixa renda |
+| 54 | "Desmame mounjaro", manter o peso | Monju, OzemPro, MyFitnessPal | Rivais acrescentam a função; limite médico |
+| 55 | "Schengen calculator" | Schengen Calculator, Schengen Simple | Uso esporádico |
+| 56 | "Corridas de rua 2027" por cidade | Ticket Sports, TFSports, Strava | Dados das provas; rivais grátis |
+| 57 | "Teto MEI 2027" | App MEI (oficial), MaisMei | Já resolvido de graça |
+| 58 | "Tip tracker app" | ServerLife, TipTracker | Rivais fortes; valor oficial vem do empregador |
 
 ## Descartados nesta rodada (e por quê)
 
@@ -576,13 +613,14 @@ Formato: problema · evidências dos dados · concorrentes no mercado-alvo e for
 
 1. **Demanda fora da loja (C2).** Feita para os cinco finalistas em 21/12/2026; falta para os demais. Volume de busca e Google Trends para os termos de cada candidato, no Brasil e nos EUA. Hoje a nota de demanda vem só de ranking e avaliações.
 2. **Público estimado.** Nenhum foi medido.
-3. **Frente D.** Pesquisa na web das mudanças recentes (cerca de 20 mudanças, de 10 a 15 candidatos). Pode confirmar o 7 (GLP-1) e o 40 (CNH) e trazer candidatos novos.
+3. **Frente D:** feita em 23/12/2026 (24 mudanças, 15 candidatos). Falta medir volume de busca do 44 e do 45.
 4. **Riscos técnicos com protótipo de 1 a 2 dias:**
    - rastreamento em segundo plano (1);
    - WhatsApp Business (2);
    - Call Directory do iOS (14);
    - dados de imóveis rurais (24);
-   - Screen Time API (9).
+   - Screen Time API (9);
+   - bloqueio em todos os navegadores do iPhone (44).
 5. **Revisão adversária:** feita para os 25 primeiros em 21/12/2026 (seções acima). Os candidatos 26 a 43 não foram revisados.
 
 ## Fontes

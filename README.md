@@ -17,8 +17,8 @@ npm run group -- --dry-run          # agrupamento com Claude Haiku 5.5: só esti
 npm run group -- --test             # agrupa 10 apps e países (precisa de $env:ANTHROPIC_API_KEY; teto em $env:MAX_USD, padrão 1)
 npm run group                       # agrupa o resto pela Batch API, parando se o teto de gasto for atingido
 npm run consolidate                 # cruza os agrupamentos entre apps → reports/consolidacao-AAAA-MM-DD.md
-npm run review-search               # revisão adversária: busca concorrentes dos candidatos na loja (termos em src/review-search.js; -- --set 2 para os candidatos 11 a 25)
-npm run demand                      # Google Play e sugestões de busca dos finalistas → reports/demanda-AAAA-MM-DD.md
+npm run review-search               # revisão adversária: busca concorrentes dos candidatos na loja (termos em src/review-search.js; -- --set 2 para os candidatos 11 a 25; -- --set d para a Frente D)
+npm run demand                      # Google Play e sugestões de busca dos finalistas → reports/demanda-AAAA-MM-DD.md (-- --set d para a Frente D)
 npm run report:reviews              # gera reports/reviews-AAAA-MM-DD.md
 ```
 
