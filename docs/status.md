@@ -30,6 +30,7 @@ Os anteriores a 16/12/2026 usam a numeração antiga das frentes.
 
 | Arquivo | Conteúdo |
 |---|---|
+| `reports/validacao-bloqueio-apostas-2026-12-23.md` | **Candidato 44:** o que a Apple permite, rivais novos, cobertura da lista e roteiro de teste no iPhone |
 | `reports/frente-d-2026-12-23.md` | **Frente D:** mudanças recentes, candidatos 44 a 58, armadilhas e fontes |
 | `reports/revisao-busca-2026-12-23-frente-d.md` e `reports/demanda-2026-12-23-frente-d.md` | **Frente D:** concorrentes na App Store e no Google Play, com sugestões de busca |
 | `reports/rankings-2026-12-09.md` | Top 30 de faturamento nos EUA × presença no Brasil, por categoria |
@@ -128,7 +129,7 @@ Busca na loja brasileira por 46 necessidades atendidas por apps fortes nos EUA (
 ## Comece aqui: decidir o que validar
 
 As quatro frentes têm candidatos. Nenhum passou com folga, então o próximo passo é teste barato, não mais lista. Opções, da que o Claude faria primeiro para a última:
-1. **Bloqueio de apostas no iPhone (44):** protótipo de 1 a 2 dias. Bloquear no Safari, no Chrome e dentro do Instagram, sem derrubar banco e gov.br, com remoção difícil. Se não der, descartar. Exige Mac ou compilação na nuvem e conta de desenvolvedor da Apple (não verificado se o Henrique tem).
+1. **Bloqueio de apostas no iPhone (44; escolhido pelo Henrique em 23/12/2026):** a pesquisa técnica baixou a nota para 14. Bloquear em todo navegador é possível por DNS; impedir a pessoa de desligar não tem caminho garantido pela Apple; e rivais novos (Watchover, Exclusio) já prometem os dois. **Não fazer protótipo ainda:** primeiro testar os rivais em um iPhone, cerca de uma hora, com o roteiro de `reports/validacao-bloqueio-apostas-2026-12-23.md`. Não se sabe se o Henrique tem iPhone.
 2. **Ponto da empregada doméstica (45):** página com folha de ponto de 42 h grátis, preço visível e lista de espera.
 3. **Agenda de autônomo (2):** os quatro testes já definidos em `docs/candidatos.md`.
 

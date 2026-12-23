@@ -83,7 +83,7 @@ Outro padrão forte nos EUA é a rejeição a conteúdo gerado por IA quando ele
 | 41 | Teleprompter que salva o vídeo sem pegadinha | A | BR | sim | sim | 3 | 3 | 3 | 3 | **12** |
 | 42 | Aprender Libras | C | BR | sim | risco | 3 | 3 | 3 | 3 | **12** |
 | 43 | Planejador de viagem que importa reservas, em português | C | BR | sim | sim | 2 | 3 | 3 | 3 | **11** |
-| 44 | Bloqueio de apostas que funciona no iPhone | D | BR | sim | risco | 4 | 5 | 3 | 3 | **15** |
+| 44 | Bloqueio de apostas que funciona no iPhone | D | BR | sim | risco | 4 | 5 | 3 | 2 | **14** ↓ |
 | 45 | Ponto e jornada da empregada doméstica | D | BR | sim | sim | 5 | 3 | 4 | 2 | **14** |
 | 46 | Horas, folgas e extras do trabalhador (42 h) | D | BR | sim | sim | 5 | 5 | 3 | 1 | **14** |
 | 47 | Gestão para instrutor de trânsito autônomo | D | BR | sim | sim | 5 | 2 | 3 | 2 | **12** |
@@ -582,7 +582,7 @@ Mudanças, fontes, concorrentes e riscos de cada um em [`reports/frente-d-2026-1
 
 | # | Ângulo de distribuição | Concorrentes principais | O que derruba |
 |---|---|---|---|
-| 44 | "Bloquear bets no celular", relatos em vídeo, familiares | Bet Block, Gamban, BetBlocker (grátis) | O iPhone pode não permitir bloqueio completo |
+| 44 | "Bloquear bets no celular", relatos em vídeo, familiares | Bet Block, Gamban, BetBlocker (grátis), Watchover, Exclusio, BloqBet | Bloquear em todo navegador é possível (DNS), mas não há trava garantida contra desligar, e rivais novos já prometem isso. Ver [validação](../reports/validacao-bloqueio-apostas-2026-12-23.md) |
 | 45 | Modelo de folha de ponto de 42 h no Google | eSocial Doméstico (oficial), Doméstica App, Já Tô Aqui | Nicho pequeno, suporte pesado, onda de apps novos |
 | 46 | Calculadora de hora extra com 42 h | Ponto Fácil, Punch in | Rivais bons e baratos |
 | 47 | Grupos de instrutores, busca | Conduzir, AgendaInstrutor, Rumo (grátis) | Número de instrutores desconhecido |
@@ -620,7 +620,7 @@ Mudanças, fontes, concorrentes e riscos de cada um em [`reports/frente-d-2026-1
    - Call Directory do iOS (14);
    - dados de imóveis rurais (24);
    - Screen Time API (9);
-   - bloqueio em todos os navegadores do iPhone (44).
+   - testar os rivais do bloqueio de apostas em um iPhone (44; roteiro em `reports/validacao-bloqueio-apostas-2026-12-23.md`).
 5. **Revisão adversária:** feita para os 25 primeiros em 21/12/2026 (seções acima). Os candidatos 26 a 43 não foram revisados.
 
 ## Fontes
