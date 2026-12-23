@@ -57,7 +57,7 @@ Isso mede do que se reclama, não a parcela insatisfeita.
 Eu não apostaria em "o bloqueador que funciona": a base técnica é acessível a todos, e a parte que as pessoas mais querem (não conseguir desligar) é a que a Apple não garante. Se sobrar ideia aqui, é **a pessoa de confiança**: familiar avisado quando a proteção cai. Mas Watchover e BloqBet já vão nessa direção.
 
 ## Teste proposto (cerca de uma hora, sem Mac e sem programar)
-Em um iPhone, com Watchover, Exclusio e Bet Block, um por vez, usando só o período grátis e cancelando antes da cobrança. **Escolher a menor trava (24 h)** e usar, se possível, um aparelho secundário.
+Em um iPhone, com Watchover, Exclusio e Bet Block, um por vez, usando só o período grátis (confirmado apenas no Exclusio) e cancelando antes da cobrança. Ficha para preencher, com preços e links: [teste-rivais-bloqueio-apostas.md](teste-rivais-bloqueio-apostas.md). **Escolher a menor trava (24 h)** e usar, se possível, um aparelho secundário.
 
 | # | Teste | Passa se |
 |---|---|---|

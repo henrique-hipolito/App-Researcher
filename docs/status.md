@@ -129,7 +129,7 @@ Busca na loja brasileira por 46 necessidades atendidas por apps fortes nos EUA (
 ## Comece aqui: decidir o que validar
 
 As quatro frentes têm candidatos. Nenhum passou com folga, então o próximo passo é teste barato, não mais lista. Opções, da que o Claude faria primeiro para a última:
-1. **Bloqueio de apostas no iPhone (44; escolhido pelo Henrique em 23/12/2026):** a pesquisa técnica baixou a nota para 14. Bloquear em todo navegador é possível por DNS; impedir a pessoa de desligar não tem caminho garantido pela Apple; e rivais novos (Watchover, Exclusio) já prometem os dois. **Não fazer protótipo ainda:** primeiro testar os rivais em um iPhone, cerca de uma hora, com o roteiro de `reports/validacao-bloqueio-apostas-2026-12-23.md`. Não se sabe se o Henrique tem iPhone.
+1. **Bloqueio de apostas no iPhone (44; escolhido pelo Henrique em 23/12/2026):** a pesquisa técnica baixou a nota para 14. Bloquear em todo navegador é possível por DNS; impedir a pessoa de desligar não tem caminho garantido pela Apple; e rivais novos (Watchover, Exclusio) já prometem os dois. **Não fazer protótipo ainda:** primeiro testar os rivais em um iPhone, cerca de uma hora, com o roteiro de `reports/validacao-bloqueio-apostas-2026-12-23.md`. **Aguardando o Henrique:** ele escolheu testar os rivais; a ficha é `reports/teste-rivais-bloqueio-apostas.md`.
 2. **Ponto da empregada doméstica (45):** página com folha de ponto de 42 h grátis, preço visível e lista de espera.
 3. **Agenda de autônomo (2):** os quatro testes já definidos em `docs/candidatos.md`.
 
