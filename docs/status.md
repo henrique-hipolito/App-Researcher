@@ -1,6 +1,6 @@
 # Status do projeto
 
-Atualizado em 20/12/2026. A spec, com as frentes A, B, C e D e o plano da versão ampla, está em [`spec.md`](spec.md).
+Atualizado em 23/12/2026. A spec, com as frentes A, B, C e D e o plano da versão ampla, está em [`spec.md`](spec.md).
 
 ## Resumo em uma frase
 
@@ -122,6 +122,18 @@ Busca na loja brasileira por 46 necessidades atendidas por apps fortes nos EUA (
   - **amplitude:** mais categorias, mais apps, frentes B e D;
   - **um agrupamento de verdade** com modelo de linguagem;
   - **demanda e distribuição:** busca, palavras-chave na loja, validação barata.
+
+## Comece aqui: Frente D (próxima etapa)
+
+Roteiro na spec, seção "Frente D: mudanças recentes" (janela, o que levantar em cada mudança, meta de cerca de 20 mudanças e de 10 a 15 candidatos pontuados). Entrega: relatório em `reports/` com fontes, candidatos novos em `docs/candidatos.md` a partir do número 44, este status atualizado, commit e push.
+
+Lições das etapas anteriores, para aplicar desde o início:
+- **Procurar concorrente antes de dar nota de lacuna (C4).** Quase todas as notas caíram quando a busca foi feita depois. Olhar App Store, Google Play e o que o governo ou os bancos já oferecem de graça.
+- **Olhar o Google Play sempre.** Só a App Store esconde concorrentes e público (havia dezenas de apps de pelada no Android). `src/demand.js` e `src/review-search.js` têm os termos no próprio arquivo; basta acrescentar os novos.
+- **"Ninguém faz" precisa de prova.** Conferir a página oficial de planos dos rivais. Na agenda, a líder não enviava lembrete sozinha, mas o Gendo e a InfinitePay enviavam.
+- **Contar pedidos lendo as avaliações,** não só por palavra-chave.
+- **Google Trends** abre no navegador, mas pode responder 429; tentar de novo depois. Os termos são ambíguos.
+- GLP-1 (candidato 7) já foi revisado: a mudança é real, mas a corrida está cheia. CNH (candidato 40) ainda não foi revisado.
 
 ## Próximos passos
 
